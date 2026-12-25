@@ -1,0 +1,17 @@
+[package]
+name = "gen-cloud"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[dependencies]
+gen-app-contract = { path = "../app-contract" }
+gen-system = { path = "../system" }
+gen-crypto = { path = "../crypto" }
+serde_json = { version = "=1.0.145", default-features = false, features = ["alloc"] }
+serde = { version = "=1.0.229", default-features = false, features = ["alloc"] }
+base64ct = { version = "=1.8.3", default-features = false, features = ["alloc"] }
+zeroize = { version = "=1.9.0", default-features = false, features = ["alloc"] }
+[lints]
+workspace = true

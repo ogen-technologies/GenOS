@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-core-preview-failed",
+  "native_execution_confirmed": false,
+  "ogen_installed": false,
+  "diagnostic_sha256": "3a9c6ebe851a9f8b0e638c732682b9e8c007fb8ed9618382c5ac508c453a96db",
+  "screen_observation": "Logo habituel, puis écran noir, puis logo habituel ; redémarrages apparents. Aucune UI OGEN observée.",
+  "fresh_session_trace_recovered": false,
+  "offline_reproduced_blocker": {
+    "method": "Exact image executed through native entry on QEMU Cortex-A53, EL1 and EL2, with private runtime DTB; no MediaTek controller emulation.",
+    "result": "Halts before trace initialization: Inventory::check_owned_mapping rejects the exact framebuffer because five other reservations remain unresolved.",
+    "physical_failure_cause_fully_established": false
+  },
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  }
+}

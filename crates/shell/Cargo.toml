@@ -1,0 +1,18 @@
+[package]
+name = "gen-shell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zeroize = { version = "=1.9.0", default-features = false }
+gen-apps = { path = "../apps" }
+gen-app-contract = { path = "../app-contract", features = ["metadata"] }
+gen-desktop = { path = "../desktop" }
+gen-policy = { path = "../policy" }
+
+[lints]
+workspace = true
+

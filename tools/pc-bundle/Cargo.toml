@@ -1,0 +1,16 @@
+[package]
+name = "gen-pc-bundle"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-boot = { path = "../../crates/boot" }
+gen-crypto = { path = "../../crates/crypto" }
+gen-pc-image = { path = "../pc-image" }
+libc = "0.2"
+
+[lints]
+workspace = true

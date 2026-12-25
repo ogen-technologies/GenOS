@@ -1,0 +1,17 @@
+[package]
+name = "gen-terminal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-system = { path = "../system" }
+zeroize = { version = "=1.9.0", default-features = false, features = ["alloc"] }
+
+[features]
+maintenance = []
+
+[lints]
+workspace = true

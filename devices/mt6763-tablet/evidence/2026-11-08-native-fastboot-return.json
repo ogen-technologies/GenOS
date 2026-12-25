@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-rtc-fastboot-return-verified",
+  "diagnostic_sha256": "744b5de7580e675d601da54695ca48a30b8e6cc3386fdc276286439de4677922",
+  "fresh_native_session": true,
+  "experimental_image_readback_after_return": false,
+  "native_core_main_loop": true,
+  "duration_45s_completed": true,
+  "fault_stage": null,
+  "rtc_fastboot_flag_prepared": true,
+  "rtc_error": 0,
+  "same_bootloader_return_observed": true,
+  "initial_bootloader_departure_required": true,
+  "minimum_native_window_seconds": 45,
+  "user_observation": "OGEN followed by automatic Fastboot; USB reconnected, no physical boot-mode selection.",
+  "retained_markers_recovered_after_original_restoration": true,
+  "restoration_verified": true,
+  "restored_partition_sha256": {
+    "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c"
+  },
+  "user_data_modified": false,
+  "permanent_ogen_installation": false,
+  "limitations": [
+    "Only the optional factory return route is qualified.",
+    "Normal boot from the boot partition and persistent volume provisioning remain to implement."
+  ]
+}

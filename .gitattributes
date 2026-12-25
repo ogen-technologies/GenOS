@@ -1,0 +1,23 @@
+# Keep workstation-specific agent configuration out of exported sources.
+/.codex export-ignore
+/.agents export-ignore
+
+# These formats are consumed or verified byte for byte by the build.
+/LICENSE text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.S text eol=lf
+*.ld text eol=lf
+*.tgsi text eol=lf
+*.svg text eol=lf
+/ogen-qemu text eol=lf
+*.bin binary
+*.der binary
+*.jar binary
+*.png binary
+*.a8 binary
+*.rgba binary
+*.rle binary

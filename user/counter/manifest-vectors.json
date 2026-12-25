@@ -1,0 +1,50 @@
+{
+  "bundle": "org.ogen.counter",
+  "name": "Compteur",
+  "description": "Un compteur privé, conservé sur cet appareil.",
+  "version": 3,
+  "abi": 4,
+  "permissions": [
+    "share"
+  ],
+  "dataSchema": 1,
+  "iconColor": 8768437,
+  "fields": [
+    {
+      "key": "count",
+      "label": "Compteur",
+      "kind": "integer",
+      "ttlSeconds": 300
+    }
+  ],
+  "actions": [
+    {
+      "id": 1,
+      "key": "increment",
+      "title": "Ajouter au compteur",
+      "parameters": [
+        {
+          "key": "amount",
+          "kind": "integer",
+          "required": true
+        }
+      ],
+      "permissions": [
+        "share"
+      ],
+      "assistantAllowed": true,
+      "result": "integer"
+    }
+  ],
+  "icons": {
+    "dark": "icons/dark.svg",
+    "light": "icons/light.svg"
+  },
+  "vectors": [
+    {
+      "id": 1,
+      "name": "activity",
+      "svg": "icons/activity.svg"
+    }
+  ]
+}

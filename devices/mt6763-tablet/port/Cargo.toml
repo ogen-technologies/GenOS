@@ -1,0 +1,39 @@
+[package]
+name = "ogen-t40-port"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+license = "GPL-3.0-only"
+publish = false
+
+# A development kit for this board, deliberately outside the OS workspace.
+# No platform feature, production driver or dependency is added to other BSPs.
+[workspace]
+
+[features]
+# Storage-free public scene diagnostics only. Not part of a system image.
+lab-pixel-readback = []
+
+[dependencies]
+gen-boot = { path = "../../../crates/boot" }
+gen-graphics = { path = "../../../crates/graphics" }
+gen-hal = { path = "../../../crates/hal" }
+ogen-lab-protocol = { path = "../../lab-protocol" }
+zeroize = { version = "=1.9.0", default-features = false }
+
+[dev-dependencies]
+gen-ui = { path = "../../../crates/ui" }
+gen-shell = { path = "../../../crates/shell" }
+gen-system = { path = "../../../crates/system" }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1
+overflow-checks = true
+

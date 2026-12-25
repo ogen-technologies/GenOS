@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "private-LK-memory-contract-model",
+  "lk_sha256": "bd3fef353f8114362427b82586079ccaabf1b2abe286dfa08f48bf8330c8415e",
+  "header_sha256": "7e51e1814c0cd6d4db1ef39b6e0ef3956b6e44e85bb84e9b593a3dd0fef23c82",
+  "allocator_stubbed": true,
+  "device_mutations": false,
+  "native_tablet_execution_confirmed": false,
+  "requests": [
+    {
+      "name": "dtb_kernel_addr_mb",
+      "start": 1409286144,
+      "size": 524288,
+      "alignment": 524288,
+      "mapping": 1,
+      "stubbed_return": 1409286144
+    },
+    {
+      "name": "kernel_addr_mb",
+      "start": 1074266112,
+      "size": 209715200,
+      "alignment": 4096,
+      "mapping": 0,
+      "stubbed_return": 1074266112
+    },
+    {
+      "name": "ramdisk_addr_mb",
+      "start": 1426063360,
+      "size": 16777216,
+      "alignment": 4096,
+      "mapping": 0,
+      "stubbed_return": 1426063360
+    }
+  ],
+  "stopped_at": "returned",
+  "contract_passed": true,
+  "missing_kernel_allocation_asserts": true,
+  "captured_log_allocations_match": {
+    "dtb_kernel_addr_mb": true,
+    "kernel_addr_mb": true,
+    "ramdisk_addr_mb": true
+  },
+  "captured_log_source": "private current-board LK diagnostic; raw firmware and logs remain outside version control",
+  "limitations": [
+    "Allocator calls are stubbed in the host model; this is not hardware ownership attestation.",
+    "Captured allocations corroborate this exact firmware only. No general allocator or production memory map is enabled."
+  ]
+}

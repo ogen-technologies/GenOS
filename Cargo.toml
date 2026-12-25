@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = ["crates/terminal", "devices/uefi-platform", "devices/uefi-loader", "tools/pc-image", "tools/pc-bundle", "crates/project-runtime", "crates/assistant", "crates/project-connectors", "crates/studio-app", "native/inference", "tools/inference-lab", "crates/studio", "crates/cloud", "crates/ipsec", "crates/media", "crates/connectivity", "crates/telephony", "crates/ims", "crates/boot", "crates/system", "crates/graphics", "crates/vector", "tools/vector-tool", "crates/app-contract", "crates/app-sdk", "crates/uix", "crates/builtin-apps", "crates/host", "crates/network", "crates/store", "crates/apps", "crates/crypto", "crates/package", "crates/update", "crates/storage", "crates/runtime", "crates/hal", "crates/abi", "crates/policy", "crates/desktop", "crates/shell", "crates/ui", "crates/simulator", "kernel", "devices/boot-probe", "user/demo", "user/counter", "user/builtin", "user/project-runner", "tools/app-tool", "tools/update-tool", "devices/qemu-virt/update-store"]
+default-members = ["crates/terminal", "tools/pc-image", "tools/pc-bundle", "crates/project-runtime", "crates/assistant", "crates/project-connectors", "crates/studio-app", "native/inference", "tools/inference-lab", "crates/studio", "crates/cloud", "crates/ipsec", "crates/media", "crates/connectivity", "crates/telephony", "crates/ims", "crates/boot", "crates/system", "crates/graphics", "crates/vector", "tools/vector-tool", "crates/app-contract", "crates/app-sdk", "crates/uix", "crates/builtin-apps", "crates/host", "crates/network", "crates/store", "crates/apps", "crates/crypto", "crates/package", "crates/update", "crates/storage", "crates/runtime", "crates/hal", "crates/abi", "crates/policy", "crates/desktop", "crates/shell", "crates/ui", "crates/simulator"]
+
+exclude = ["vendor/mqtt-protocol-core", "vendor/gen-cypher/rust", "devices/mt6763-tablet/port", "devices/lab-agent", "devices/lab-volume", "devices/lab-protocol", "devices/volume-contract", "tools/device-lab/volume-tool"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[patch.crates-io]
+smoltcp = { path = "vendor/smoltcp" }
+mqtt-protocol-core = { path = "vendor/mqtt-protocol-core" }
+
+[profile.dev]
+panic = "abort"
+debug = 1
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
+
+# Exercise real cryptography efficiently in host tests. OGEN crates retain the
+# standard test profile; dependencies keep assertions and checked arithmetic.
+[profile.test.package."*"]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1
+overflow-checks = true
+debug = 1
+

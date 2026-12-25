@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "new-device",
+  "name": "Référence et variante exactes à identifier",
+  "status": "research",
+  "architecture": "unverified",
+  "display": {"default": "default", "configurable": false},
+  "deployment": {"adapter": "unavailable", "persistent_writes": false},
+  "blockers": ["Identifier la carte, son contrat de démarrage et les pilotes nécessaires."]
+}

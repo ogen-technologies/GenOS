@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-memory-checkpoint-verified",
+  "verified_at_utc": "2026-11-07T12:29:38.907265+00:00",
+  "native_execution_confirmed": true,
+  "ogen_installed": false,
+  "diagnostic_sha256": "25aa9bd5d284b610c69735630749c00cf8389f507e30b0cd9347db61069bbfe8",
+  "native_payload_sha256": "15ac67661fe3106f72ca4e580c6284ab6c842ab9d9216a0058c54fb6398292b0",
+  "observation": {
+    "fresh_records": [
+      "OGEN_BOOT_V1 id=00050001 stage=00000001 a=8f628cbcce6242a3 b=7d652327341898f6",
+      "OGEN_BOOT_V1 id=00050001 stage=00000002 a=0000000000000c32 b=0000000000000020",
+      "OGEN_BOOT_V1 id=00050001 stage=00000014 a=00000000410fd034 b=0000000080000000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000056 a=000000000000000e b=0000000000000005",
+      "OGEN_BOOT_V1 id=00050001 stage=00000050 a=0000000040088000 b=000000000000000d",
+      "OGEN_BOOT_V1 id=00050001 stage=00000051 a=0000000030d81805 b=0000000040088000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000052 a=00000000000003ff b=00000000000003ff",
+      "OGEN_BOOT_V1 id=00050001 stage=00000054 a=00000000000032c8 b=0000000000c65d40",
+      "OGEN_BOOT_V1 id=00050001 stage=00000055 a=00000000000003ff b=000000000000000d",
+      "OGEN_BOOT_V1 id=00050001 stage=00000040 a=0000000054000000 b=0000000000000008"
+    ],
+    "native_execution_observed": true,
+    "diagnostic_session_matched": true,
+    "entry_el": 2,
+    "midr_at_entry": 1091555380,
+    "mpidr_at_entry": 2147483648,
+    "entry_sctlr": 818219056,
+    "el1_sctlr": 818939904,
+    "dtb_address": 1409286144,
+    "dtb_bytes": 151962,
+    "timer_hz": 13000000,
+    "cpu_handoff_compatible": true,
+    "first_frame_ticks": null,
+    "last_frame_second": null,
+    "timed_completion_observed": false,
+    "memory_translation_checks_passed": true,
+    "native_table_pages": 13,
+    "reset_delay_completed": false
+  },
+  "checks": [
+    "privileged code readable",
+    "code not writable",
+    "stack guard unmapped",
+    "framebuffer next page unmapped",
+    "framebuffer first page readable",
+    "framebuffer last page readable",
+    "data writable",
+    "code inaccessible at EL0",
+    "data inaccessible at EL0",
+    "DTB not writable"
+  ],
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "limitations": [
+    "These are AT translation checks of the isolated diagnostic, not complete OS or EL0 application isolation tests.",
+    "General RAM allocations still have five unresolved dynamic reservations.",
+    "No completed reset delay was recovered; watchdog and PSCI behavior remain unverified.",
+    "Production panel, touch, IRQ, entropy and eMMC drivers remain to be implemented and verified."
+  ]
+}

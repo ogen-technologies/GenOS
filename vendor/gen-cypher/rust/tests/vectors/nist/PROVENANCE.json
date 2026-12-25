@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/usnistgov/ACVP-Server",
+  "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+  "selection": "All ML-KEM-768 groups; ML-DSA-65 keyGen and pure external / internal message (not external mu or HashML-DSA) groups. Test cases are unmodified.",
+  "files": [
+    {
+      "file": "ML-DSA-keyGen-FIPS204.json",
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json",
+      "sourceSha3_512": "6d12b61ed50921a9b2825ce1a187e4a0b7f5368ee0657baace3c9daf81c43eccb69bf2e031b52ca2171675c6d37f9fe9f202128c61b86cd438d8e9d496fe92ad",
+      "sha3_512": "15467a59f4dc22850e7a06d45b5b5f54b4c55f7a49f655b5747bb59e8289c936549acd88166ee412d6d0b3c83f766facffcad4f6fb5267c0c525bbfc54c2d023",
+      "tests": 25
+    },
+    {
+      "file": "ML-DSA-sigGen-FIPS204.json",
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json",
+      "sourceSha3_512": "57f76b5045a78ef652b22f6b69c3f91b01ee430f95aaa5d25d0ff37126f27194d6ffcc5486bf5558c197d298c2ed9969f40346dc828e1c8adeb39c60401a87cf",
+      "sha3_512": "749cd4b472bb554a3fbd0a7bd15b96080aeca606fca48dbb5ea7cb1529c3679276c3ce38d8d16fc8dcee18c4ddc37681b4e62cf6e62654cf95f5cba72df9a661",
+      "tests": 60
+    },
+    {
+      "file": "ML-DSA-sigVer-FIPS204.json",
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json",
+      "sourceSha3_512": "f1bbfbbedae292ee307cd88170b5c172979c0de63201e9707840d357426451685ccba7571286334ba24a1a72fd0b13154fbbf43b32cf2a7c5659ee15aab0b363",
+      "sha3_512": "1a9f6c9a28593d70b15e03ffd58dde688336672295619f85c175d7a1e1a36fdc1a1d1177d37fb522685cc33b3ffcfe2f7c5768da71a33802208e86cc39760459",
+      "tests": 30
+    },
+    {
+      "file": "ML-KEM-encapDecap-FIPS203.json",
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json",
+      "sourceSha3_512": "3282a42f10d8bbb5d761659da2aa25bbeaa9bfb29414931549c167a5fa66fea4d49f61f0a3a4d2009d43a852807842899fc745c02bccbf66a033fd15e5fa9576",
+      "sha3_512": "da39d7910c4ec32994c5adca5dfd56dbf3ff97a157ba475615e301dca1562b6f9f1626c25ae8f05738c96c1cf8743dabebebe1ecc8683a14909de236bc82be0c",
+      "tests": 55
+    },
+    {
+      "file": "ML-KEM-keyGen-FIPS203.json",
+      "source": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json",
+      "sourceSha3_512": "4650f2254b4c2606cec947249909ebe58850b3ae576d7a256d7292dc15dd6dfd654a34670080052d3d76997b84dc1af7e7624e5caa07996ffdd55ae18c9b5cb8",
+      "sha3_512": "44121a436d6be756baf0acf6d26e5102d1b0b160b219c5cff2926a01a4b0115aa236bb9c2aedf33fba231a88a9cf1e15085523f09fe96bfbd89ce8a87f5ef60b",
+      "tests": 25
+    }
+  ]
+}

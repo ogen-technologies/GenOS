@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "snapshot": {
+    "schema": 1,
+    "device": "mt6763-tablet",
+    "collected_at_utc": "2026-11-06T19:32:11.502866+00:00",
+    "source": "selected USB, installed kernel; serial excluded",
+    "recovery_tested": false,
+    "partitions": {
+      "boot": {
+        "file": "boot.img",
+        "bytes": 33554432,
+        "sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8"
+      },
+      "recovery": {
+        "file": "recovery.img",
+        "bytes": 33554432,
+        "sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c"
+      },
+      "dtbo": {
+        "file": "dtbo.img",
+        "bytes": 8388608,
+        "sha256": "43d076d51cee8c6840f909f2fd1202ccd7e693bdc0dc9d32b5ec928e66bf6ad1"
+      }
+    }
+  },
+  "boot_container": {
+    "format": "legacy-boot-v1",
+    "page_bytes": 2048,
+    "container_bytes": 33554432,
+    "payload_end": 8994816,
+    "declared_tags_address": 1409286144,
+    "components": {
+      "kernel": {
+        "offset": 2048,
+        "bytes": 8991033,
+        "declared_load_address": 1074266112
+      }
+    },
+    "native_boot_compatible": false,
+    "note": "Inspection de format uniquement ; ABI CPU, réservations, pilotes et récupération restent à valider",
+    "kernel_encoding": "gzip"
+  }
+}

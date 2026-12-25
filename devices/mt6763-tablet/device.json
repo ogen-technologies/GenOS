@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "mt6763-tablet",
+  "name": "CRELANDER T40 — carte k63v2_64_bsp / MT6763 observée",
+  "status": "research",
+  "architecture": "aarch64",
+  "evidence": "devices/mt6763-tablet/evidence/2026-11-06-usb.json",
+  "inspection": {
+    "adapter": "adb-usb",
+    "board": "k63v2_64_bsp",
+    "hardware": "mt6763"
+  },
+  "display": {"default": "800x1280", "configurable": false},
+  "deployment": {"adapter": "unavailable", "persistent_writes": false},
+  "blockers": [
+    "Réservations firmware et mémoire DMA non validées pour OGEN.",
+    "MMU/caches et noyau commun observés pendant 45 secondes ; isolation EL0, W^X et gardes restent à vérifier nativement.",
+    "Timer et IRQ natifs établis ; UART, boutons, veille et arrêt de production restent à valider.",
+    "Pilotes de production alimentation/watchdog, dalle DSI, tactile GSL et stockage eMMC absents.",
+    "Adaptateur d'entropie firmware expérimental intégré ; qualité de source et volume dédié au coffre restent à valider.",
+    "UI du noyau commun démarrée en aperçu ; tactile, stockage et coffre ne sont pas intégrés en production. Tout essai recovery doit finir par une restauration relue et vérifiée."
+  ]
+}

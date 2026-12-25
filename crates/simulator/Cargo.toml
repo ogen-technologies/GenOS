@@ -1,0 +1,21 @@
+[package]
+name = "gen-simulator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-app-contract = { path = "../app-contract" }
+gen-builtin-apps = { path = "../builtin-apps" }
+gen-desktop = { path = "../desktop" }
+gen-graphics = { path = "../graphics" }
+gen-hal = { path = "../hal" }
+gen-shell = { path = "../shell" }
+gen-ui = { path = "../ui" }
+gen-system = { path = "../system" }
+
+[lints]
+workspace = true
+

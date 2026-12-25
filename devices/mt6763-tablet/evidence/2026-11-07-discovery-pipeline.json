@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "discovery-pipeline-first-use",
+  "survey_manifest_sha256": "4bf695f3bed8d60a5d295b1d3b37bac9b3cfd9ada8d0f62e3bf55022b4b71ca6",
+  "device_mutations": false,
+  "device_reboots": 0,
+  "transport_enumerations": 1,
+  "selected_adb_transactions": 3,
+  "text_fields": 49,
+  "fdt_nodes": 790,
+  "observed_memory_bytes": 3221225472,
+  "unresolved_memory_reservations": 5,
+  "same_boot_observed": true,
+  "known_firmware_rules": [
+    "mt6763-lk-bd3fef35"
+  ],
+  "old_diagnostic_preflight": {
+    "schema": 1,
+    "kind": "ogen-image-preflight",
+    "image_sha256": "1444b6a37a3141c56d39a5060f211fc414b5f77917fcef2edc58269653f8642d",
+    "container": {
+      "format": "legacy-boot-v1",
+      "page_bytes": 2048,
+      "container_bytes": 149504,
+      "payload_end": 149504,
+      "declared_tags_address": 1409286144,
+      "components": {
+        "kernel": {
+          "offset": 2048,
+          "bytes": 109297,
+          "declared_load_address": 1074266112
+        },
+        "recovery_dtbo": {
+          "offset": 112640,
+          "bytes": 36217
+        }
+      },
+      "native_boot_compatible": false,
+      "note": "Inspection de format uniquement ; ABI CPU, r\u00e9servations, pilotes et r\u00e9cup\u00e9ration restent \u00e0 valider",
+      "kernel_encoding": "gzip"
+    },
+    "issues": [
+      {
+        "code": "known_firmware_kernel_underflow",
+        "rule": "mt6763-lk-bd3fef35",
+        "actual_kernel_bytes": 109297,
+        "minimum_kernel_bytes": 524288
+      }
+    ],
+    "known_checks_passed": false,
+    "known_firmware_matches": 1,
+    "observed_boot_format_available": true,
+    "native_boot_confirmed": false,
+    "installation_ready": false,
+    "device_mutations": false
+  },
+  "next_native_diagnostic": {
+    "image_sha256": "25aa9bd5d284b610c69735630749c00cf8389f507e30b0cd9347db61069bbfe8",
+    "diagnostic_session": "a34262cebc8c628ff69818342723657d",
+    "qemu_memory_checks_passed": true,
+    "qemu_entry_levels": [
+      1,
+      2
+    ],
+    "hardware_trial_performed": false,
+    "physical_controller_emulation": false
+  },
+  "installation_complete": false,
+  "scope": "Read-only survey and offline preparation. Native memory result on the tablet remains pending."
+}

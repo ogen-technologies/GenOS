@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "status": "Current authentication contract; historical profile-bound wallet. See v2.md for portable envelopes and proof-approved device/recovery operations.",
+  "transport": "HTTPS with WebPKI hostname/date/root verification; redirects forbidden",
+  "signatureAlgorithm": "ML-DSA-65",
+  "publicKeyBytes": 1952,
+  "signatureBytes": 3309,
+  "signatureContextUtf8": "ogen.cloud.authentication.v1",
+  "challengeMessage": {
+    "encoding": "UTF-8, fields separated by LF, no final LF",
+    "fields": [
+      "OGEN-CLOUD-AUTH-1",
+      "audience HTTPS origin without trailing slash",
+      "purpose register|login",
+      "lowercase address @ogen-technologies.com",
+      "deviceId lowercase hex64",
+      "SHA3-256 raw public key lowercase hex64",
+      "operationId lowercase hex64",
+      "challengeId lowercase hex64",
+      "nonce lowercase hex64",
+      "expiresAt decimal Unix seconds"
+    ]
+  },
+  "registrationPolicy": "Explicit device-key or hardware-only deployment choice. Device-key proves possession, not a hardware identity or Sybil resistance. A public-key digest cannot register a second account. Device-key deviceId is exactly SHA3-256(raw public key). Preprovisioned bindings are reported as preprovisioned, never fresh hardware-attested evidence.",
+  "endpoints": {
+    "POST /identity/challenge": {
+      "input": {
+        "purpose": "register|login",
+        "address": "string",
+        "deviceId": "hex64",
+        "operationId": "hex64",
+        "publicKey": "canonical base64 raw1952"
+      },
+      "output": {
+        "challengeId": "hex64",
+        "nonce": "hex64",
+        "expiresAt": "unix seconds",
+        "audience": "HTTPS origin",
+        "message": "base64 exact signed bytes"
+      }
+    },
+    "POST /identity/complete": {
+      "input": {
+        "challengeId": "hex64",
+        "signature": "base64 raw3309"
+      },
+      "output": {
+        "accountId": "hex64",
+        "deviceId": "hex64",
+        "sessionToken": "hex64 bearer secret",
+        "deviceEpoch": "positive integer, current device authority epoch",
+        "expiresAt": "unix seconds"
+      }
+    },
+    "POST /identity/logout": {
+      "auth": "bearer",
+      "output": {
+        "revoked": true
+      }
+    },
+    "GET /identity/devices": {
+      "auth": "bearer"
+    },
+    "POST /identity/devices": {
+      "status": "Retired bearer-only enrollment: always rejected; use v2 enrollment challenge and two signatures.",
+      "auth": "bearer",
+      "input": {
+        "deviceId": "hex64",
+        "publicKey": "base64 raw1952",
+        "label": "UTF8 max64"
+      }
+    },
+    "POST /identity/revoke": {
+      "auth": "bearer",
+      "input": {
+        "deviceId": "hex64",
+        "expectedEpoch": "optional positive u53 CAS"
+      }
+    },
+    "GET /wallet/keys": {
+      "auth": "bearer",
+      "query": {
+        "after": "optional keyId hex64",
+        "limit": "1..32"
+      }
+    },
+    "POST /wallet/keys": {
+      "auth": "bearer",
+      "input": {
+        "operationId": "hex64",
+        "expectedRevision": "u53",
+        "key": "KeyInput"
+      }
+    },
+    "POST /wallet/rotate": {
+      "auth": "bearer",
+      "input": {
+        "operationId": "hex64",
+        "expectedRevision": "u53",
+        "key": "KeyInput"
+      }
+    },
+    "POST /wallet/revoke": {
+      "auth": "bearer",
+      "input": {
+        "operationId": "hex64",
+        "expectedRevision": "u53",
+        "keyId": "hex64",
+        "reason": "UTF8 max160"
+      }
+    },
+    "POST /wallet/envelope": {
+      "auth": "bearer",
+      "input": {
+        "operationId": "hex64",
+        "expectedRevision": "u53",
+        "keyId": "hex64",
+        "version": "1..256"
+      }
+    },
+    "GET /wallet/audit": {
+      "auth": "bearer",
+      "query": {
+        "after": "optional sequence",
+        "limit": "1..32"
+      }
+    },
+    "POST /wallet/rewrap": {
+      "auth": "bearer",
+      "input": {
+        "operationId": "hex64",
+        "expectedRevision": "u53",
+        "key": "KeyInput; same fingerprint/algorithm/purposes as current key"
+      }
+    },
+    "GET /wallet/versions": {
+      "auth": "bearer",
+      "query": {
+        "keyId": "hex64",
+        "after": "0..256",
+        "limit": "1..32"
+      }
+    }
+  },
+  "KeyInput": {
+    "keyId": "hex64",
+    "label": "UTF8 max64",
+    "algorithm": "ML-KEM-768|ML-DSA-65|XGEN-K512",
+    "purposes": ["encrypt|decrypt|sign|verify|derive"],
+    "fingerprint": "hex64",
+    "origin": "generated|imported|recovered",
+    "sealed": "base64 opaque GCSL,32..65536 bytes",
+    "recipients": [
+      {
+        "deviceId": "hex64",
+        "wrappedKey": "base64 opaque32..8192"
+      }
+    ],
+    "notBefore": "unix seconds,0 allowed",
+    "expiresAt": "unix seconds or0",
+    "exportable": "boolean"
+  },
+  "limits": {
+    "challengeSeconds": 120,
+    "sessionSeconds": 900,
+    "devices": 64,
+    "keys": 128,
+    "keyVersions": 256,
+    "recipients": 16,
+    "page": 32,
+    "auditEvents": 1000000
+  },
+  "secrets": "Private keys are created/sealed on the client. The server never unwraps an envelope; revocation blocks future service access but cannot revoke a previously downloaded private key.",
+  "responseEnvelope": "Success HTTP200 application/json {code:200,data:<output>,time?:number}; domain errors use public domainErrorResponse {error:{code,message}}; framework guards may use {code,errors:[{type,errorCode,message,requestId}],time?:number}. Both are failures. Content-Length is required by the native profile; no redirects/compression.",
+  "audit": {
+    "hashAlgorithm": "SHA3-256",
+    "canonical": "JSON UTF8, object keys sorted lexicographically by code unit, compact, no trailing LF; event fields are bounded integer/ASCII",
+    "bodyFields": [
+      "sequence",
+      "event",
+      "operationId",
+      "actor",
+      "at",
+      "revision",
+      "binding",
+      "keyId",
+      "previousHash"
+    ],
+    "eventNames": [
+      "key.created",
+      "key.rotated",
+      "key.rewrapped",
+      "key.revoked",
+      "key.envelope_read"
+    ],
+    "hash": "digest(canonical(body without hash))",
+    "rollbackProtection": "Client-pinned checkpoint; service append-only does not protect against a database administrator rebuilding a chain."
+  },
+  "revocation": "Every request revalidates session/device/account using real CAS fences in its transaction. Envelope reads intersect current head and historical version policy, validity and recipients, including idempotent receipt replay."
+}

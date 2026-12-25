@@ -1,0 +1,13 @@
+[package]
+name = "gen-vector-tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-vector = { path = "../../crates/vector", features = ["compiler"] }
+
+[lints]
+workspace = true

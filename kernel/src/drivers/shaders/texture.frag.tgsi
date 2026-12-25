@@ -1,0 +1,44 @@
+FRAG
+DCL IN[0], GENERIC[0], LINEAR
+DCL IN[1], GENERIC[1], LINEAR
+DCL IN[2], GENERIC[2], LINEAR
+DCL IN[3], GENERIC[3], LINEAR
+DCL IN[4], GENERIC[4], LINEAR
+DCL IN[5], GENERIC[5], LINEAR
+DCL IN[6], GENERIC[6], LINEAR
+DCL IN[7], GENERIC[7], LINEAR
+DCL OUT[0], COLOR
+DCL SAMP[0]
+DCL SVIEW[0], 2D, FLOAT
+DCL CONST[0]
+DCL TEMP[0..7]
+IMM[0] FLT32 { 0.0, 0.5, 4.5, 0.000000000001 }
+IMM[1] FLT32 { 0.000001, 0.0, 0.0, 0.0 }
+MUL TEMP[0].xy, IN[0].xyyy, IN[1].zwww
+ADD TEMP[1].xy, TEMP[0].xyyy, IN[1].xyyy
+SUB TEMP[2].xy, TEMP[1].xyyy, IN[6].xyyy
+SUB TEMP[2].zw, IN[6].zzzw, TEMP[1].xxxy
+KILL_IF TEMP[2]
+SUB TEMP[2].xy, IN[1].zwww, TEMP[0].xyyy
+MIN TEMP[2].xy, TEMP[2].xyyy, TEMP[0].xyyy
+MIN TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy
+SUB TEMP[2].x, TEMP[2].xxxx, IMM[1].xxxx
+MAD_SAT TEMP[3].x, TEMP[2].xxxx, CONST[0].xxxx, IMM[0].yyyy
+LRP TEMP[4], IN[0].yyyy, IN[3], IN[2]
+MAD TEMP[5].xy, IN[0].xyyy, IN[7].zwww, IN[7].xyyy
+TEX TEMP[6], TEMP[5], SAMP[0], 2D
+SGE TEMP[7].x, IN[5].zzzz, IMM[0].zzzz
+IF TEMP[7].xxxx
+    MUL TEMP[4].w, TEMP[4].wwww, TEMP[6].xxxx
+ELSE
+    IF IN[5].yyyy
+        MAX TEMP[7].x, TEMP[6].wwww, IMM[0].wwww
+        RCP TEMP[7].x, TEMP[7].xxxx
+        MUL TEMP[6].xyz, TEMP[6], TEMP[7].xxxx
+    ENDIF
+    LRP TEMP[4].xyz, IN[4].yyyy, IN[2], TEMP[6]
+    MUL TEMP[4].w, TEMP[4].wwww, TEMP[6].wwww
+ENDIF
+MOV OUT[0].xyz, TEMP[4]
+MUL OUT[0].w, TEMP[4].wwww, TEMP[3].xxxx
+END

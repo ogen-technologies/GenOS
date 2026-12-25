@@ -1,0 +1,2 @@
+MEMORY { RAM (rwx) : ORIGIN = 0x02000000, LENGTH = 63M }
+INCLUDE layout.ld

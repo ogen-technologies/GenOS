@@ -1,0 +1,230 @@
+{
+  "profile": "ogen-svg-2",
+  "cpu_bytes": 381264,
+  "gpu": [
+    {
+      "density": 1,
+      "width": 2048,
+      "height": 388,
+      "bytes": 794624,
+      "encoded_bytes": 325041,
+      "vector_bytes": 245760,
+      "sha256": "1d8a75700d1050a317c2cbfba8ea75859e767a1700ad95239af239d217b53cc7"
+    },
+    {
+      "density": 3,
+      "width": 2048,
+      "height": 2344,
+      "bytes": 4800512,
+      "encoded_bytes": 1075692,
+      "vector_bytes": 1409024,
+      "sha256": "d44c3474cc2839d0099e2707d0c89fabb4c68f5964d5bc14c8e4cd86b6bfeda5"
+    },
+    {
+      "density": 5,
+      "width": 2048,
+      "height": 5952,
+      "bytes": 12189696,
+      "encoded_bytes": 1797066,
+      "vector_bytes": 3489792,
+      "sha256": "9195044e4866a3bcd5182603d7fb24f72f0c333fb3c013de352ae107117ebaa4"
+    }
+  ],
+  "icons": [
+    {
+      "name": "power",
+      "source_sha256": "d08041deb89be285414158d862cc91a12b0195f025a6da8d7683f6116f76c6a1",
+      "compiled_bytes": 12456
+    },
+    {
+      "name": "search",
+      "source_sha256": "9fdc29d4740d73e68e13ee09331b98ae4f05ef49e5ef070acef271153f69e385",
+      "compiled_bytes": 10466
+    },
+    {
+      "name": "call",
+      "source_sha256": "fa1ca0e839d95d4e3464f6d9d65818ffa4c34d27879372f5342d983ed8626675",
+      "compiled_bytes": 16450
+    },
+    {
+      "name": "message",
+      "source_sha256": "0aa374d91491459cdafb1bc5c441de6d926ad0dff4b4640cc91e293e3d52f29d",
+      "compiled_bytes": 15027
+    },
+    {
+      "name": "check",
+      "source_sha256": "2b8052cd7b994f51ae896efbd74c4a30fed56f31ee1e957b0dfff8e36e572f53",
+      "compiled_bytes": 2808
+    },
+    {
+      "name": "send",
+      "source_sha256": "b05c89aad1bc84e926fb88705aa5de7645a98a67a8919a2930ca0b9ee1ff0ec9",
+      "compiled_bytes": 6616
+    },
+    {
+      "name": "shift",
+      "source_sha256": "e3dbf530c6a29472ffc646a8fc8b2db1c70fefe89da9d3a108513529f1bf47b2",
+      "compiled_bytes": 6248
+    },
+    {
+      "name": "backspace",
+      "source_sha256": "f3ea88eeada0339f24204a70302f729a90ad00f85b3e55888f9627a6dc02fec4",
+      "compiled_bytes": 9384
+    },
+    {
+      "name": "down",
+      "source_sha256": "d03761955e25f5b52315a3f5237c885f3bc50df1f96a6766b6cf2e44bd59af6a",
+      "compiled_bytes": 3000
+    },
+    {
+      "name": "cloud",
+      "source_sha256": "38238d7ea038e6e7152b8be3ea172114127f99ebfe9bf2ffea54e94739c63ecf",
+      "compiled_bytes": 11112
+    },
+    {
+      "name": "refresh",
+      "source_sha256": "2962067b4afe2ad2776e43eaa9d5df5cadf338d06dd102cf78a953f08587bf5b",
+      "compiled_bytes": 17768
+    },
+    {
+      "name": "plus",
+      "source_sha256": "67fb8199f03eb20c8c04e517a0942538a01ed993abf57c285a2251fcdfc537db",
+      "compiled_bytes": 4296
+    },
+    {
+      "name": "star",
+      "source_sha256": "3ae0dc83e53e8b78f3b27bd42e981c9fca75d74ad62b89f48c08f746a5f3e3c3",
+      "compiled_bytes": 5256
+    },
+    {
+      "name": "sun",
+      "source_sha256": "2e38e98bfe266b873a9e59c403f065804a2f553a5b490160d47bba10c4ed4126",
+      "compiled_bytes": 25138
+    },
+    {
+      "name": "grid",
+      "source_sha256": "b9bc04cffd3c57f833675abf3d7376c693e66680a1194fddc6394eed05c7472c",
+      "compiled_bytes": 25446
+    },
+    {
+      "name": "back",
+      "source_sha256": "2fc544d89174688a107b57ebd35bb6008158552c636680f19253a41aff4e85f0",
+      "compiled_bytes": 5096
+    },
+    {
+      "name": "trash",
+      "source_sha256": "498dafb9c25676416909bc4a837b961b8568eb14a91d1024bf1e5ede2af584db",
+      "compiled_bytes": 15768
+    },
+    {
+      "name": "home",
+      "source_sha256": "fdc48cc49c75c4d19dcca65e5a18d0a377736fd730dff10101aae5d536cd5659",
+      "compiled_bytes": 12568
+    },
+    {
+      "name": "shield",
+      "source_sha256": "902b77ad709124e1bcd2ca79afcea4095f74d92729f5fd1a59e0e2b103e4df44",
+      "compiled_bytes": 10072
+    },
+    {
+      "name": "activity",
+      "source_sha256": "cd2c7e588ee0bc22c2ce84eda59b95b9d8795c79ed0d4d21d56f59c32f6be0f8",
+      "compiled_bytes": 4504
+    },
+    {
+      "name": "settings",
+      "source_sha256": "0aab17ffd44f06b4de5de90746f42acd1b32986333d4717f7bd8b1b70c4a8a9f",
+      "compiled_bytes": 16082
+    },
+    {
+      "name": "lock",
+      "source_sha256": "46a26e6684c13a96a1dd4b017989911d221f6bdcac5dd27fe69136b3ac8adbe7",
+      "compiled_bytes": 14770
+    },
+    {
+      "name": "arrow",
+      "source_sha256": "7d6d4cceb3b3b7ac11df54e1043f93388d1d96981e13aa1f56ac5bd76a5d3ef3",
+      "compiled_bytes": 5096
+    },
+    {
+      "name": "close",
+      "source_sha256": "1c9174934ce84ccffec76b46b23dbe42aa510783294537683f6a14b2bf010106",
+      "compiled_bytes": 4296
+    },
+    {
+      "name": "compass",
+      "source_sha256": "c7292f62156cfe6f6b1b6cfb445260f9e205361ac6a1129faa8233d42a4fe928",
+      "compiled_bytes": 5048
+    },
+    {
+      "name": "camera",
+      "source_sha256": "6a68fd61f22acc1a649704a2a833adbbcace88c2faa8746487fdccd0bcc18101",
+      "compiled_bytes": 18060
+    },
+    {
+      "name": "note",
+      "source_sha256": "aa1adc374a7188ea7e7f1b62f0863106c40871d5867d0a41f8dd38f1c48f0e55",
+      "compiled_bytes": 14834
+    },
+    {
+      "name": "pin",
+      "source_sha256": "ddccaf44b7daffd3db098b365613c6ddef23d2c92fe34faa23e7e4985243add1",
+      "compiled_bytes": 15954
+    },
+    {
+      "name": "mic",
+      "source_sha256": "5140bd437e5411339b5ab88aea2a7d638545ec221490680db629620e9bd40c29",
+      "compiled_bytes": 18850
+    },
+    {
+      "name": "wifi",
+      "source_sha256": "c98ce470a8d9b0638b7d2331833a2d604e0e4066e936f866e46374bd53c7e006",
+      "compiled_bytes": 15048
+    },
+    {
+      "name": "bluetooth",
+      "source_sha256": "768cbd85d5d92f5282f9a6f169fb536560ca3859eecde26f4dde8ba101f4e2cb",
+      "compiled_bytes": 5080
+    },
+    {
+      "name": "people",
+      "source_sha256": "0a08e4d9c0a6ee1d4242c4822155c07832757b93f6920a6e34a8897f88253222",
+      "compiled_bytes": 22514
+    },
+    {
+      "name": "folder",
+      "source_sha256": "d7ddb88e141f4b24f89b0835602a83681fff7d02bfc0a614c618fe5ed6abc24a",
+      "compiled_bytes": 9144
+    },
+    {
+      "name": "clipboard",
+      "source_sha256": "c4a15a61a2d1b06dc55b6e481a4ac98e4a7a7a2696186a3682b2973a7fd5b258",
+      "compiled_bytes": 19010
+    },
+    {
+      "name": "share",
+      "source_sha256": "3746a311c521325b46cfdfabc3482f472205f493d81463a85958ab6c604fb4c7",
+      "compiled_bytes": 29094
+    },
+    {
+      "name": "motion",
+      "source_sha256": "ab7e839b360e5391507badb96510fbc7472b4138ff167d4a7cd7c18662d52dba",
+      "compiled_bytes": 9736
+    },
+    {
+      "name": "leaf",
+      "source_sha256": "d07f0ffb90a8af2e1b69ab2563e8bcc52e2280dd641a1d45305d57e1e59380e4",
+      "compiled_bytes": 15576
+    },
+    {
+      "name": "usb",
+      "source_sha256": "6bcc3ca68445c3c7440f25a432b6d0ad6eca3430694bc03be481bddd6f7a0841",
+      "compiled_bytes": 25516
+    },
+    {
+      "name": "terminal",
+      "source_sha256": "fc2cf8687bb9252a2c1a7b5bb1a24e59518cadcffd3d5af00382c8f1851ec508",
+      "compiled_bytes": 11250
+    }
+  ]
+}

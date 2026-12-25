@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "diagnostic_sha256": "94104ff4687d2f471d9dd5367028e384c539dbd94e6dec9fb15b9571a910fce0",
+  "diagnostic_image_readback_verified": true,
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "kind": "native-touch-transport-matrix-checkpoint",
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "touch_register_self_tests": [
+      {
+        "id": 0,
+        "timing_profile": "conservative",
+        "order": "read-write-read",
+        "phase": 5,
+        "error": 6,
+        "readback": null,
+        "write_readback_verified": true,
+        "reset_acknowledged": false,
+        "status": 2,
+        "start": 1,
+        "fifo_status": 8705,
+        "control": 40
+      },
+      {
+        "id": 1,
+        "timing_profile": "original-400k",
+        "order": "read-write-read",
+        "phase": 0,
+        "error": 0,
+        "readback": null,
+        "write_readback_verified": true,
+        "reset_acknowledged": true,
+        "status": 0,
+        "start": 0,
+        "fifo_status": 8705,
+        "control": 40
+      },
+      {
+        "id": 2,
+        "timing_profile": "conservative",
+        "order": "write-read",
+        "phase": 5,
+        "error": 6,
+        "readback": null,
+        "write_readback_verified": true,
+        "reset_acknowledged": false,
+        "status": 2,
+        "start": 1,
+        "fifo_status": 8705,
+        "control": 40
+      },
+      {
+        "id": 3,
+        "timing_profile": "original-400k",
+        "order": "write-read",
+        "phase": 0,
+        "error": 0,
+        "readback": null,
+        "write_readback_verified": true,
+        "reset_acknowledged": true,
+        "status": 0,
+        "start": 0,
+        "fifo_status": 8705,
+        "control": 40
+      }
+    ],
+    "selected_touch_transport_case": 1,
+    "touch_transport_survey": {
+      "clock_before": 0,
+      "clock_active": 0,
+      "clock_restored": true,
+      "status_register": 0,
+      "transport_error": 0,
+      "firmware_ready": true,
+      "firmware_loaded": true,
+      "firmware_load_error": null,
+      "chip_id": 1351722662,
+      "heartbeat": 5542,
+      "frame_read_ok": true,
+      "contact_count": 3,
+      "frame_error": 0,
+      "native_ui_input_available": false,
+      "controller_status_raw": null,
+      "controller_start_raw": null
+    },
+    "raw_frames_observed": true,
+    "peak_raw_contacts": 3,
+    "raw_contact_bounds": {
+      "min_x": 70,
+      "min_y": 44,
+      "max_x": 1653,
+      "max_y": 16972
+    },
+    "device_lab_findings": [
+      {
+        "code": "input-calibration-and-hal-required",
+        "peripheral": "touch",
+        "next": "Calibrate sensor coordinates and integrate bounded neutral input events with cancellation on errors",
+        "automatic_action": false
+      }
+    ]
+  }
+}

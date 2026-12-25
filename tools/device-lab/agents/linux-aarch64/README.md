@@ -1,0 +1,13 @@
+# Agent de fichier d'essai Linux ARM64
+
+La variante `ogen_volume` conserve les mêmes opérations et protections de fichier mais possède une signature de rapport distincte. Elle reçoit exactement 1 Mio plus deux gardes de 4 Kio sur stdin, par blocs de 4 Kio, lors de la création exclusive du nouveau fichier. La taille de pile reste bornée. Cette variante sert à qualifier le vrai volume chiffré OGEN ; elle ne sait ni ouvrir ni formater une partition. Son étendue complète reste immuable jusqu'au retrait de l'inode par le laboratoire.
+
+`fixture.rs` est un petit exécutable statique Rust pour le système Linux déjà installé sur le périphérique. Il appartient au compagnon Device Lab et n'est jamais lié au noyau OGEN. Il n'utilise ni bibliothèque Android ni libc. La construction réutilise la cible Rust ARM64 et le cache du projet ; l'exécutable dépouillé occupe environ 10 Kio.
+
+Son interface accepte seulement une opération `c` (créer), `i` (inspecter) ou `r` (retirer), et un nonce hexadécimal de 128 bits. Le fournisseur actuel utilise `/cache/ogen-device-lab/<nonce>.bin` : répertoire root 0700, fichier nouveau root 0600, un seul lien et 16 Kio de données déterministes. Les ouvertures refusent les liens symboliques. La création exige `O_EXCL`, fsync/syncfs, attribut immuable et une unique étendue ext4 alignée. Aucun chemin, registre, bloc brut ou commande système n'est accepté en argument.
+
+Le rapport binaire de 128 octets décrit l'inode, son périphérique, les attributs et l'étendue de données. `st_blocks` peut inclure un bloc d'attribut SELinux supplémentaire ; il ne sert pas de cartographie. Seule FIEMAP fournit l'étendue et ses contraintes. Le retrait désactive l'attribut immuable sur le fichier vérifié avant unlink et synchronisation. Le contrôleur hôte compare à nouveau l'inode et l'étendue attendus avant ce retrait.
+
+Les [constantes d'ouverture ARM64](https://github.com/torvalds/linux/blob/v4.4/arch/arm64/include/uapi/asm/fcntl.h) diffèrent d'asm-generic. Les structures [stat](https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/stat.h) et [FIEMAP](https://docs.kernel.org/filesystems/fiemap.html) suivent leur ABI Linux publiée. Ces interfaces servent uniquement à préparer des données de diagnostic dans l'ancien système.
+
+`devices/support/lab_fixture.py` construit et valide l'ELF, contrôle le rapport et les plans immuables. Le fournisseur T40 dans `devices/mt6763-tablet/storage_fixture.py` valide l'identité de la carte, lie l'étendue à la GPT et réserve exactement deux secteurs de données. Les autres appareils doivent choisir leur propre fournisseur ; la présence d'un cache ne lui donne jamais automatiquement la propriété d'un volume.

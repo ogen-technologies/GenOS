@@ -1,0 +1,112 @@
+[package]
+name = "gen-kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "gen-kernel"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+gen-cloud = { path = "../crates/cloud" }
+gen-apps = { path = "../crates/apps" }
+gen-system = { path = "../crates/system" }
+gen-graphics = { path = "../crates/graphics" }
+gen-desktop = { path = "../crates/desktop" }
+gen-hal = { path = "../crates/hal" }
+gen-abi = { path = "../crates/abi" }
+gen-policy = { path = "../crates/policy" }
+gen-terminal = { path = "../crates/terminal" }
+gen-shell = { path = "../crates/shell" }
+gen-ui = { path = "../crates/ui" }
+gen-app-contract = { path = "../crates/app-contract" }
+gen-runtime = { path = "../crates/runtime" }
+gen-storage = { path = "../crates/storage" }
+gen-crypto = { path = "../crates/crypto" }
+gen-package = { path = "../crates/package" }
+gen-network = { path = "../crates/network" }
+gen-inference = { path = "../native/inference" }
+sha2 = { version="0.10",default-features=false }
+gen-studio = { path = "../crates/studio" }
+gen-studio-app = { path = "../crates/studio-app" }
+gen-project-runtime = { path = "../crates/project-runtime" }
+gen-project-connectors = { path = "../crates/project-connectors" }
+gen-assistant = { path = "../crates/assistant" }
+gen-connectivity = { path = "../crates/connectivity" }
+gen-telephony = { path = "../crates/telephony", features = ["network"] }
+gen-update = { path = "../crates/update", optional = true }
+ogen-qemu-update = { path = "../devices/qemu-virt/update-store", optional = true }
+serde = { version = "=1.0.229", default-features = false, features = ["alloc", "derive"], optional = true }
+serde_json = { version = "=1.0.145", default-features = false, features = ["alloc"], optional = true }
+gen-store = { path = "../crates/store" }
+getrandom = "=0.3.4"
+linked_list_allocator = { version = "=0.10.6", default-features = false }
+zeroize = { version = "=1.9.0", default-features = false, features = ["alloc"] }
+ogen-t40-port = { path = "../devices/mt6763-tablet/port", optional = true }
+ogen-device-lab-agent = { path = "../devices/lab-agent", optional = true }
+ogen-lab-volume = { path = "../devices/lab-volume", optional = true }
+ogen-device-volume = { path = "../devices/volume-contract", optional = true }
+gen-boot = { path = "../crates/boot", optional = true }
+
+[features]
+terminal-maintenance = ["gen-terminal/maintenance"]
+native-inference = []
+inference-small = ["native-inference"]
+inference-avx2 = ["inference-small"]
+inference-selftest = ["native-inference"]
+default = ["platform-qemu"]
+platform-qemu = ["driver-gic", "driver-pl011", "driver-pl031", "driver-ramfb", "driver-virtio-input", "driver-virtio-services", "driver-virtio-net", "driver-virtio-gpu"]
+platform-qemu-x86-64 = ["dep:gen-boot", "driver-pci-virtio"]
+driver-pci-virtio = []
+platform-mt6763 = ["dep:ogen-t40-port", "dep:gen-boot", "gic-v3"]
+development-preview = ["dep:ogen-device-lab-agent", "dep:ogen-lab-volume"]
+lab-pixel-readback = ["development-preview", "ogen-t40-port?/lab-pixel-readback"]
+development-installation = ["development-preview", "dep:ogen-device-volume"]
+device-enrollment = ["development-installation"]
+driver-gic = []
+pc-e1000e = []
+pc-rdseed = []
+pc-network-selftest = []
+pc-input-selftest = []
+pc-nvme-selftest = []
+pc-external-selftest = ["pc-e1000e"]
+driver-pl011 = []
+driver-pl031 = []
+driver-ramfb = []
+driver-virtio-input = []
+driver-virtio-services = []
+driver-virtio-net = []
+driver-virtio-gpu = []
+gic-v3 = []
+el0-selftest = []
+update-selftest = ["dep:gen-update", "dep:ogen-qemu-update", "dep:serde", "dep:serde_json"]
+update-health-selftest = ["update-selftest"]
+graphics-selftest = []
+cpu-scaler-selftest = []
+device-deadline-selftest = []
+runtime-lab = ["dep:ogen-device-lab-agent"]
+runtime-store-selftest = ["runtime-lab"]
+runtime-seal-selftest = ["runtime-store-selftest"]
+maintenance-selftest = ["runtime-store-selftest"]
+maintenance-failure-selftest = ["maintenance-selftest"]
+release-qualification = ["runtime-lab", "development-installation", "dep:gen-boot"]
+charge-only-selftest = []
+charge-boot-selftest = ["charge-only-selftest"]
+charge-unplug-selftest = ["charge-boot-selftest"]
+fine-mapping-selftest = ["gic-v3"]
+probe-write-text = []
+probe-execute-data = []
+probe-stack-guard = []
+
+[build-dependencies]
+serde_json = "=1.0.145"
+
+[lints]
+workspace = true
+

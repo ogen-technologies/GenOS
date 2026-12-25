@@ -1,0 +1,329 @@
+# group|French|English. Labels only: never translate user content.
+a|Accès refusé dans Confidentialité|Access denied in Privacy
+a|Annuler|Cancel
+a|Appeler|Call
+a|Aucun aperçu disponible|No preview available
+a|Aucun contact|No contacts
+a|Aucune position disponible|No location available
+a|Brouillon sur cet appareil|Draft on this device
+a|CAMÉRA ARRIÈRE|REAR CAMERA
+a|CAMÉRA AVANT|FRONT CAMERA
+a|Carnet plein (8 contacts)|Address book full (8 contacts)
+a|Changer de caméra|Switch camera
+a|Confirmer la suppression|Confirm deletion
+a|Conservée sur cet appareil|Saved on this device
+a|Contact enregistré|Contact saved
+a|Contact supprimé|Contact deleted
+a|Contacts personnels|Personal contacts
+a|DESTINATAIRE|RECIPIENT
+a|Destinataire et message requis|Recipient and message required
+a|Données privées inaccessibles|Private data unavailable
+a|Effacer le dernier chiffre|Delete the last digit
+a|Enregistrement impossible|Unable to save
+a|Enregistrer|Save
+a|Enregistrer le contact|Save contact
+a|Envoyer le message|Send message
+a|Interface indisponible|Interface unavailable
+a|La caméra nécessite un pilote actif|The camera needs an active driver
+a|Localisation indisponible|Location unavailable
+a|Localisation à votre demande|Location on request
+a|Modifier le contact|Edit contact
+a|NOM|NAME
+a|NUMÉROTATION|KEYPAD
+a|Nom et numéro requis|Name and number required
+a|Note courte · sauvegarde automatique|Short note · autosave
+a|Note personnelle|Personal note
+a|Nouveau contact|New contact
+a|Nouveau message|New message
+a|Numéro invalide|Invalid number
+a|PRÉCISION|ACCURACY
+a|Pilote caméra indisponible|Camera driver unavailable
+a|Position approximative|Approximate location
+a|Position précise|Precise location
+a|Prendre une photo|Take a photo
+a|Préfixe international|International prefix
+a|Revenir au carnet|Back to contacts
+a|Saisissez un numéro valide|Enter a valid number
+a|Service SMS indisponible|SMS service unavailable
+a|Service d’appel indisponible|Calling service unavailable
+a|Supprimer ce contact ?|Delete this contact?
+a|Supprimer le contact|Delete contact
+a|TÉLÉPHONE|PHONE
+a|Un compte OGEN est requis pour enregistrer un contact|Sign in to OGEN to save a contact
+a|Une idée à garder|An idea to keep
+a|Votre carnet|Your contacts
+a|Votre carnet reste sur cet appareil|Your contacts stay on this device
+a|Votre position|Your location
+a|Données temporaires · sans compte|Temporary data · no account
+a|Appareil photo|Camera
+a|Téléphone|Phone
+a|Messagerie|Messages
+u|1 colonne|1 column
+u|2 colonnes|2 columns
+u|ACCÈS DEMANDÉS|REQUESTED ACCESS
+u|AJOUTER|ADD
+u|APPLICATION SYSTÈME|SYSTEM APP
+u|APPLICATIONS|APPS
+u|Accès de l’application|App access
+u|Accès demandés|Requested access
+u|Activité des accès|Access activity
+u|Activées|Enabled
+u|Affichage|Display
+u|Affichage et mouvement|Display and motion
+u|Ajouter aux favoris|Add to favourites
+u|Ajouter un widget|Add a widget
+u|Ambre|Amber
+u|Animations réduites|Reduced motion
+u|Appareil verrouillé|Device locked
+u|Application|App
+u|Applications|Apps
+u|Applications et widgets sur cet appareil.|Apps and widgets on this device.
+u|Applications récentes|Recent apps
+u|Aucun accès demandé|No access requested
+u|Aucun accès sensible|No sensitive access
+u|Aucun contenu à afficher|Nothing to show
+u|Aucun résultat local|No local results
+u|Aucune application disponible|No apps available
+u|Aucune application ouverte|No open apps
+u|Aucune donnée|No data
+u|Aucune donnée publiée par cette app|This app has not published any data
+u|Aucune recherche envoyée au cloud.|No searches sent to the cloud.
+u|Autorisation|Permission
+u|Autoriser cet éditeur|Trust this publisher
+u|Avec G-CLOUD|With G-CLOUD
+u|BIBLIOTHÈQUE DE WIDGETS|WIDGET LIBRARY
+u|Bloqué|Blocked
+u|Bloqué pour toutes les apps|Blocked for all apps
+u|CHARGEMENT SÉCURISÉ|SECURE LOADING
+u|COMPTE ET CONFIDENTIALITÉ|ACCOUNT AND PRIVACY
+u|COUPURES POUR TOUTES LES APPS|BLOCKS FOR ALL APPS
+u|Ce service n’est pas encore disponible.|This service is not available yet.
+u|Centre de contrôle|Control Centre
+u|Chaque envoi demande votre accord.|Each transfer requires your consent.
+u|Coffre local chiffré|Encrypted local vault
+u|Compte|Account
+u|Compte non connecté|Not signed in
+u|Confidentialité|Privacy
+u|Connecté|Signed in
+u|Connexion G-CLOUD indisponible|G-CLOUD connection unavailable
+u|Consulter|View
+u|Contraste renforcé|Increased contrast
+u|Couleur|Colour
+u|Coupures communes à toutes les apps|Blocks applied to all apps
+u|Créer un dossier|Create folder
+u|Curseur|Cursor
+u|DONNÉES POUR VOS WIDGETS|DATA FOR YOUR WIDGETS
+u|DOSSIER|FOLDER
+u|DURÉE DU PROCHAIN ACCORD|NEXT PERMISSION DURATION
+u|Date –|Date –
+u|Demander à l’IA…|Ask AI…
+u|Donnée privée|Private data
+u|Données des widgets|Widget data
+u|Données partagées|Shared data
+u|DÉPLACER|MOVE
+u|DÉSINSTALLATION|UNINSTALL
+u|Déplacer|Move
+u|Désinstaller|Uninstall
+u|Déverrouiller|Unlock
+u|Empreinte de l’éditeur|Publisher fingerprint
+u|FAVORIS|FAVOURITES
+u|Favoris|Favourites
+u|Favoris complets|Favourites full
+u|Fermée|Closed
+u|Horloge invalide|Invalid clock
+u|INSTALLÉES SUR CET APPAREIL|INSTALLED ON THIS DEVICE
+u|Indisponible sur cet appareil|Unavailable on this device
+u|Installer|Install
+u|Installée|Installed
+u|Jauge / 100|Gauge / 100
+u|Langue, clavier et heure|Language, keyboard and time
+u|Largeur|Width
+u|Lavande|Lavender
+u|Luminosité|Brightness
+u|Menthe|Mint
+u|Mettre à jour|Update
+u|Mode local · aucun envoi|Local mode · no uploads
+u|Ne pas autoriser|Do not allow
+u|Nom du dossier|Folder name
+u|Non|No
+u|Non bloqué|Not blocked
+u|Non connecté|Not signed in
+u|Nouveau dossier|New folder
+u|Nouveaux accès à autoriser dans Paramètres.|Manage new permissions in Settings.
+u|Numéro|Number
+u|OPÉRATION EN COURS|OPERATION IN PROGRESS
+u|Oui|Yes
+u|Ouverte|Open
+u|Ouverture de la session…|Opening your session…
+u|Ouverture…|Opening…
+u|Ouvrir|Open
+u|Ouvrir la session|Open session
+u|PAQUET SIGNÉ · VÉRIFIÉ|SIGNED PACKAGE · VERIFIED
+u|PARTAGE AVEC VOS WIDGETS|SHARING WITH YOUR WIDGETS
+u|PERSONNALISER CE WIDGET|CUSTOMISE THIS WIDGET
+u|Paramètres|Settings
+u|Partagé|Shared
+u|Partiel|Partial
+u|Pendant l’utilisation|While using the app
+u|Phrase secrète|Passphrase
+u|Placer ici|Place here
+u|Privé|Private
+u|Profil local|Local profile
+u|Protections système|System protections
+u|Rechercher…|Search…
+u|Recherche…|Searching…
+u|Refusé|Denied
+u|Renforcé|Increased
+u|Renommer|Rename
+u|Retirer ce widget|Remove widget
+u|Retirer des favoris|Remove from favourites
+u|Réduites|Reduced
+u|SYMBOLES|SYMBOLS
+u|Sans compte|Without an account
+u|Selon les droits de chaque app|Subject to each app's permissions
+u|Service indisponible|Service unavailable
+u|Services cloud facultatifs, après connexion.|Optional cloud services after signing in.
+u|Ses données locales seront supprimées.|Its local data will be deleted.
+u|Session fermée|Session closed
+u|Session ouverte|Session open
+u|Session temporaire|Temporary session
+u|Session verrouillée|Session locked
+u|Stockage privé chiffré|Encrypted private storage
+u|Supprimer|Delete
+u|Supprimer le dossier|Delete folder
+u|Supprimer l’application|Uninstall app
+u|Texte|Text
+u|Toujours autorisé|Always allowed
+u|Tout fermer|Close all
+u|Une seule utilisation|One use
+u|VOTRE APPAREIL|YOUR DEVICE
+u|Valeur|Value
+u|Verre|Glass
+u|Verrouillage et récupération|Lock and recovery
+u|Votre espace|Your space
+u|À actualiser|Refresh needed
+u|Écrire…|Type…
+u|espace|space
+u|Activité|Activity
+u|Animations|Animations
+u|Application retirée|App removed
+u|Aucune décision pour le moment.|No decisions yet.
+u|Changement de vue|Screen transitions
+u|Contraste prioritaire|Contrast takes priority
+u|DÉCISIONS RÉCENTES|RECENT DECISIONS
+u|Le contenu de vos données reste privé.|Your data remains private.
+u|PERSONNALISATION|PERSONALISATION
+u|Réfraction du verre|Glass refraction
+u|Système|System
+u|Transparence|Transparency
+u|décisions conservées|decisions retained
+u|1 usage disponible|1 use available
+u|Accès autorisé|Access allowed
+u|Accès refusé|Access denied
+u|Accès refusé. Vos règles restent actives.|Access denied. Your rules remain active.
+u|Anomalie de l’horloge|Clock anomaly
+u|Application exécutée dans son espace isolé.|App executed in its isolated space.
+u|Application interrompue. Système disponible.|App interrupted. System available.
+u|Application sélectionnée|App selected
+u|Autorisation expirée|Permission expired
+u|Autorisation modifiée|Permission updated
+u|Autorisé|Allowed
+u|Caméra arrière|Rear camera
+u|Caméra avant|Front camera
+u|Ce capteur n’a pas encore de pilote.|This sensor does not have a driver yet.
+u|Cette commande n’est pas reconnue.|This command is not recognised.
+u|Coupure activée|Block enabled
+u|Coupure globale|Global block
+u|Coupure levée|Block lifted
+u|Données USB|USB data
+u|En arrière-plan|In the background
+u|Le service n’a pas pu terminer l’opération.|The service could not complete the operation.
+u|Lire le presse-papier|Read clipboard
+u|Lire les fichiers|Read files
+u|Message reçu.|Message received.
+u|Message transmis au destinataire autorisé.|Message sent to the authorised recipient.
+u|Mouvement|Motion
+u|Note enregistrée en mémoire.|Note saved in memory.
+u|Partage autorisé|Sharing allowed
+u|Partage de données|Data sharing
+u|Partage refusé|Sharing denied
+u|Partage révoqué|Sharing revoked
+u|Position approchée|Approximate location
+u|Position précise|Precise location
+u|Premier plan|Foreground
+u|Règle de partage créée|Sharing rule created
+u|Réseau mobile|Mobile network
+u|Tous les accès coupés|All access blocked
+u|Tous les accès ont été coupés.|All access has been blocked.
+u|Usage consommé|Use consumed
+u|Vos préférences ont été appliquées.|Your preferences have been applied.
+u|Écrire le presse-papier|Write clipboard
+u|Écrire les fichiers|Write files
+u|Position|Location
+u|Caméra|Camera
+u|Verrouillage|Screen lock
+u|Journal|Activity log
+u|Appareil photo|Camera
+u|Téléphone|Phone
+u|Messagerie|Messages
+u|Réglages système|System settings
+u|Espace personnel|Personal space
+u|Notes privées|Private notes
+u|Pilote caméra à raccorder|Camera driver required
+u|Service téléphonique à raccorder|Calling service required
+u|Carnet de contacts privé|Private address book
+u|Service de messages à raccorder|Messaging service required
+u|Application installée|Installed app
+u|Glissement|Slide
+u|Fondu|Fade
+u|Aucune|None
+u|Opération en attente. Réessayez.|Operation pending. Please retry.
+u|Réessayez dans quelques instants.|Please try again shortly.
+u|Phrase secrète incorrecte.|Incorrect secret.
+u|Déverrouillez cet appareil.|Unlock this device.
+u|accès système coupés|system accesses blocked
+u|applications|apps
+u|champs partagés|shared fields
+u|décisions|decisions
+u|accès demandé|requested permission
+u|accès demandés|requested permissions
+u|Autorisation restante|Permission remaining
+u|Ce niveau est complet. Regroupez des apps dans un dossier.|This level is full. Group apps in a folder.
+u|Cet emplacement ne convient pas au widget.|This widget does not fit here.
+u|Favoris du lanceur mis à jour.|Launcher favourites updated.
+u|La grille est complète.|The grid is full.
+u|Libérez la case voisine pour agrandir.|Free the adjacent cell to expand.
+u|Magasin indisponible dans cette session.|Store unavailable in this session.
+u|Service indisponible.|Service unavailable.
+u|Adresse sécurisée du G-Store non configurée.|The secure G-Store address is not configured.
+u|Application installée.|App installed.
+u|Connexion ou paquet non valide.|Invalid connection or package.
+u|Déverrouillez l’appareil et autorisez le réseau.|Unlock the device and allow network access.
+u|Enregistrement interrompu. Session verrouillée.|Save interrupted. Session locked.
+u|Stockage chiffré indisponible.|Encrypted storage unavailable.
+u|Application arrêtée.|App stopped.
+u|Opération refusée.|Operation denied.
+u|Ouverture refusée.|Access denied.
+u|Vérification de l’application échouée.|App verification failed.
+u|Éditeur non autorisé.|Publisher not approved.
+u|Raccourci replacé dans le centre de contrôle.|Shortcut moved back to Control Centre.
+u|Secret incorrect.|Incorrect secret.
+u|Applications ouvertes|Open applications
+u|Retrouvez ici vos contacts et vos favoris|Your contacts and favourites, together
+u|Préparez un brouillon sur cet appareil|Prepare a draft on this device
+u|Catégorie vide|Empty category
+u|Glissez des applications ici|Drag apps here
+u|Tags|Tags
+u|Aucun tag|No tags
+u|Nouveau tag…|New tag…
+u|Tags existants|Existing tags
+u|Ajouter des tags|Add tags
+u|Filtrer par tags…|Filter by tags…
+u|Un mot court, sans espace.|Use a short word without spaces.
+u|Ce tag est déjà présent.|This tag is already present.
+u|Tags trop longs ou trop nombreux.|Tags are too long or too numerous.
+
+a|Stockage privé indisponible · profil temporaire|Private storage unavailable · temporary profile
+a|Demande déjà transmise · brouillon conservé|Request already submitted · draft retained
+a|Vérification de l’envoi en cours · brouillon conservé|Checking submission · draft retained
+a|État de l’envoi indisponible · brouillon conservé|Submission state unavailable · draft retained

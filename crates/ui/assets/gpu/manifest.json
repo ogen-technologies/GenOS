@@ -1,0 +1,29 @@
+[
+  {
+    "density": 1,
+    "width": 2048,
+    "height": 388,
+    "bytes": 794624,
+    "encoded_bytes": 325041,
+    "vector_bytes": 245760,
+    "sha256": "1d8a75700d1050a317c2cbfba8ea75859e767a1700ad95239af239d217b53cc7"
+  },
+  {
+    "density": 3,
+    "width": 2048,
+    "height": 2344,
+    "bytes": 4800512,
+    "encoded_bytes": 1075692,
+    "vector_bytes": 1409024,
+    "sha256": "d44c3474cc2839d0099e2707d0c89fabb4c68f5964d5bc14c8e4cd86b6bfeda5"
+  },
+  {
+    "density": 5,
+    "width": 2048,
+    "height": 5952,
+    "bytes": 12189696,
+    "encoded_bytes": 1797066,
+    "vector_bytes": 3489792,
+    "sha256": "9195044e4866a3bcd5182603d7fb24f72f0c333fb3c013de352ae107117ebaa4"
+  }
+]

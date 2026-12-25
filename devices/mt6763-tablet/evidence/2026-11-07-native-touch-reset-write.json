@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "diagnostic_sha256": "d6052b3466be569c8c1619cf63f59f59e60bf7bc0918b236945d97a448381c07",
+  "diagnostic_image_readback_verified": true,
+  "trace_capture_source": "native-observation",
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "kind": "native-touch-reset-write-checkpoint",
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "touch_transport_survey": {
+      "clock_before": 0,
+      "clock_active": 0,
+      "clock_restored": true,
+      "status_register": 0,
+      "transport_error": 0,
+      "firmware_ready": false,
+      "firmware_loaded": false,
+      "firmware_load_error": 6,
+      "chip_id": null,
+      "heartbeat": null,
+      "frame_read_ok": false,
+      "contact_count": null,
+      "frame_error": null,
+      "native_ui_input_available": false,
+      "controller_status_raw": 2,
+      "controller_start_raw": 1
+    },
+    "touch_dependency_survey": {
+      "sda_gpio": 82,
+      "scl_gpio": 83,
+      "mode_before": {
+        "sda": 1,
+        "scl": 1
+      },
+      "mode_prepared": {
+        "sda": 1,
+        "scl": 1
+      },
+      "mode_restored": true,
+      "sda_input": true,
+      "scl_input": true,
+      "pwrap_status_raw": 2154825728,
+      "pmic_fields": {
+        "chip_id": {
+          "value": 22080,
+          "error": 0
+        },
+        "enable": {
+          "value": 0,
+          "error": 0
+        },
+        "actual": {
+          "value": 512,
+          "error": 0
+        },
+        "voltage": {
+          "value": 2304,
+          "error": 0
+        }
+      },
+      "rail_requested_enabled": false,
+      "rail_actual_enabled": false,
+      "rail_voltage_uv": 2800000,
+      "power_observation_phase": "before-initialization",
+      "pmic_register_writes": true,
+      "pmic_write_attempted": true,
+      "rail_activation_succeeded": true,
+      "rail_original_state_restored": true
+    },
+    "first_touch_transfer_failure": {
+      "write_index": 1,
+      "is_write": true,
+      "register": 224,
+      "payload_bytes": 1,
+      "control": 40,
+      "delay_len": 2,
+      "transfer_len": 2,
+      "transaction_count": 1,
+      "slave": 128,
+      "timing": 799,
+      "low_timing": 223,
+      "rail_at_error": {
+        "enable": {
+          "value": 1,
+          "error": 0
+        },
+        "actual": {
+          "value": 49664,
+          "error": 0
+        },
+        "voltage": {
+          "value": 2304,
+          "error": 0
+        }
+      }
+    },
+    "raw_frames_observed": false,
+    "peak_raw_contacts": 0,
+    "device_lab_findings": [
+      {
+        "code": "peripheral-bus-error",
+        "peripheral": "touch",
+        "next": "Compare raw controller status with power, clocks, pinmux and reset captured in the same native session",
+        "automatic_action": false
+      }
+    ]
+  },
+  "interpretation": "Fresh core ran45s without fault. First E0=88 reset write NACKed while actual2.8V supply remained enabled. No raw contacts or calibrated UI input confirmed. Originals fully restored and verified."
+}

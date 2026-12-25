@@ -1,0 +1,67 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "paths": {
+      "@core/*": [
+        "./src/core/*"
+      ],
+      "@services/*": [
+        "./src/services/*"
+      ],
+      "@databases/*": [
+        "./src/databases/*"
+      ],
+      "@middlewares/*": [
+        "./src/middlewares/*"
+      ],
+      "@gen-node": [
+        "./node_modules/@ogen-technologies/gen-node/dist/index"
+      ],
+      "@gen-node/*": [
+        "./node_modules/@ogen-technologies/gen-node/dist/*"
+      ]
+    },
+    "declaration": true,
+    "sourceMap": false,
+    "resolveJsonModule": true,
+    "allowJs": true
+  },
+  "include": [
+    "gen-config.js",
+    "gen-server.ts",
+    "gen-node.d.ts",
+    "src/**/*.ts",
+    "src/**/*.mts",
+    "tests/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "tsc-alias": {
+    "replacers": {
+      "default": {
+        "enabled": false
+      },
+      "base-url": {
+        "enabled": false
+      },
+      "framework": {
+        "enabled": true,
+        "file": "./scripts/aliases.cjs"
+      }
+    }
+  }
+}

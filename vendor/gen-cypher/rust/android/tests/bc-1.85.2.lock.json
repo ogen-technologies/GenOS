@@ -1,0 +1,7 @@
+{
+  "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+  "scope": "test-only",
+  "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85.2/bcprov-jdk18on-1.85.2.jar",
+  "sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+  "sha3_512": "3bbb7ecbdddef23fd16060594ffb37190ba0550d1c646ff7f9d09620ff8c57d780c027343b2682127d4a80729ae98b391292e3b56498a19cfe2bf1efb440299c"
+}

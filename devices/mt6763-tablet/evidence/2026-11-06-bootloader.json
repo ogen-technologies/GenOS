@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "partition_writes": false,
+  "native_boot_attempted": false,
+  "variables": {
+    "product": {
+      "returncode": 0,
+      "output": "getvar:product                                     FAILED (remote: 'unknown command')\nFinished. Total time: 0.000s"
+    },
+    "unlocked": {
+      "returncode": 0,
+      "output": "unlocked: yes\nFinished. Total time: 0.001s"
+    },
+    "secure": {
+      "returncode": 0,
+      "output": "secure: no\nFinished. Total time: 0.001s"
+    },
+    "version-bootloader": {
+      "returncode": 0,
+      "output": "version-bootloader: k63v2_64_bsp-12d4dc0-20251226153316-20251226160911\nFinished. Total time: 0.001s"
+    },
+    "max-download-size": {
+      "returncode": 0,
+      "output": "max-download-size: 0x8000000\nFinished. Total time: 0.001s"
+    },
+    "partition-size:boot": {
+      "returncode": 0,
+      "output": "partition-size:boot: 2000000\nFinished. Total time: 0.001s"
+    },
+    "partition-size:recovery": {
+      "returncode": 0,
+      "output": "partition-size:recovery: 2000000\nFinished. Total time: 0.001s"
+    },
+    "partition-size:dtbo": {
+      "returncode": 0,
+      "output": "partition-size:dtbo: 800000\nFinished. Total time: 0.001s"
+    },
+    "partition-size:system": {
+      "returncode": 0,
+      "output": "partition-size:system: 100000000\nFinished. Total time: 0.001s"
+    },
+    "has-slot:boot": {
+      "returncode": 0,
+      "output": "getvar:has-slot:boot                               FAILED (remote: 'GetVar Variable Not found')\nFinished. Total time: 0.001s"
+    },
+    "is-userspace": {
+      "returncode": 0,
+      "output": "getvar:is-userspace                                FAILED (remote: 'GetVar Variable Not found')\nFinished. Total time: 0.001s"
+    }
+  },
+  "reboot_returncode": 0
+}

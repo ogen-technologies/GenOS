@@ -1,0 +1,858 @@
+{
+  "schema": 1,
+  "kind": "ogen-offline-mali-research",
+  "abi": 1,
+  "profile": "compositor",
+  "requested_gpu_id": 1621098498,
+  "compiler_target": "g71",
+  "compiler_product": 24576,
+  "revision": 2,
+  "compiler": {
+    "schema": 1,
+    "inputs": {
+      "mesa": {
+        "schema": 1,
+        "compiler": "Mesa Panfrost",
+        "version": "24.3.4",
+        "commit": "769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+        "url": "https://codeload.github.com/chaotic-cx/mesa-mirror/tar.gz/769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+        "archive_sha256": "196d77632234c282e939d4814770dff9d775c0f176abebbc25a66160eb83b97e",
+        "archive_max_bytes": 83886080,
+        "runtime_linked": false
+      },
+      "options": [
+        "--buildtype=debug",
+        "--wrap-mode=nofallback",
+        "-Dgallium-drivers=panfrost",
+        "-Dvulkan-drivers=",
+        "-Dplatforms=",
+        "-Dglx=disabled",
+        "-Degl=disabled",
+        "-Dgbm=disabled",
+        "-Dopengl=false",
+        "-Dgles1=disabled",
+        "-Dgles2=disabled",
+        "-Dllvm=disabled",
+        "-Dshared-glapi=disabled",
+        "-Dtools=",
+        "-Dvideo-codecs=",
+        "-Dgallium-vdpau=disabled",
+        "-Dgallium-va=disabled",
+        "-Dlibunwind=disabled",
+        "-Dzstd=disabled"
+      ],
+      "adapter_sha256": {
+        "bridge.c": "983deabd82b76582985c45caa546ac616af8ae4172ed1a13747de2c8c375613a",
+        "meson.build": "697b0a7188e5ee2ceef13c8b950a527010a07b3e22ab1fa793014aa262611c52",
+        "build.py": "8f1ced24bf58299a377aa3b26a5cfb572b0704c778c29e7b051c6b9afe0f145e"
+      }
+    },
+    "binary_sha256": "3bf729b5961ad080752e8e1cda32da91517bea5fcfbbd80b477f81b4137709c8",
+    "runtime_linked": false,
+    "hardware_qualified": false
+  },
+  "frontend_sha256": {
+    "compile.py": "32225dcc9b5dc58d87956593c38450aa99ec30fbc9206e8c083c4893b9b8a104",
+    "frontend.py": "01f904387cd551c1b978e8cfac31f81455ebab6071fd1f61542da521133a672e",
+    "native_metadata.py": "a8e900e04da06001e2cb127360bc2f97517aa89959f6713c628197ca5cf6ebfa",
+    "vertex_abi.py": "37e7af2f019cfc169f5497f1eb00486ead73c5c0bbe2832c3b1c172da1741daf"
+  },
+  "hardware_qualified": false,
+  "runtime_loadable": false,
+  "driver_abi_complete": false,
+  "reproducible": true,
+  "shaders": {
+    "ui.vert.tgsi": {
+      "bytes": 1520,
+      "product": 24576,
+      "stage": "vertex",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 2,
+      "sampler_count": 0,
+      "attribute_count": 8,
+      "vertex_input_mask": 255,
+      "vertex_sint_mask": 242,
+      "sysval_ubo": 1,
+      "sysvals": [
+        1,
+        2
+      ],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          1610612736
+        ],
+        "texture_count": 0,
+        "push_count": 0,
+        "ubo_mask": 3,
+        "contains_barrier": false,
+        "writes_global": false,
+        "varying_inputs": [],
+        "varying_outputs": [
+          [
+            0,
+            107
+          ],
+          [
+            32,
+            107
+          ],
+          [
+            33,
+            107
+          ],
+          [
+            34,
+            107
+          ],
+          [
+            35,
+            107
+          ],
+          [
+            36,
+            107
+          ],
+          [
+            37,
+            107
+          ],
+          [
+            38,
+            107
+          ],
+          [
+            39,
+            107
+          ]
+        ],
+        "fragment": null,
+        "blend": []
+      },
+      "file": "ui.vert.bin",
+      "source_sha256": "c3ffde0bee2ea9bde615380c00a04f2c712bb6b5ef4265f6ab4a4107cebf9862",
+      "normalized_sha256": "b31e2b0b17a8f7a4532a598952a67d67e2d7ee69d527fd7c401a417c6420dd6a",
+      "code_sha256": "235835d7adfc90a650d554e7e3e1f0b41075f88a94e0ef0c3bf7c4bb56c6968d",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "ui.frag.tgsi": {
+      "bytes": 1936,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 1,
+      "sampler_count": 1,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 1,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 1,
+        "push_count": 0,
+        "ubo_mask": 1,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            16
+          ],
+          [
+            35,
+            16
+          ],
+          [
+            36,
+            16
+          ],
+          [
+            37,
+            15
+          ],
+          [
+            38,
+            16
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": true,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "ui.frag.bin",
+      "source_sha256": "7fad35e578db20cfd6aa871de823889d6781da38b8585fadc0c36604d8a6c8fb",
+      "normalized_sha256": "5c7ecc03188187987a7b8c699509d246c3ece3f821d6957ba15b58062aee34e8",
+      "code_sha256": "8cb113a6e24e425372e3eb6d6b689fb8f36af31c21a32d512c31a7bdf3b5e07b",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "texture.frag.tgsi": {
+      "bytes": 800,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 1,
+      "sampler_count": 1,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 1,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 1,
+        "push_count": 0,
+        "ubo_mask": 1,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            16
+          ],
+          [
+            35,
+            16
+          ],
+          [
+            36,
+            14
+          ],
+          [
+            37,
+            15
+          ],
+          [
+            38,
+            16
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": true,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "texture.frag.bin",
+      "source_sha256": "8d517cf8a3f04d459bba532f0d3816cda5bedd6c01784e503663a9501593bf7a",
+      "normalized_sha256": "8f6607ffe9e11a25f11419c8407bb8e9eda6a9b4188d1c760c5724e4c7101378",
+      "code_sha256": "fbb900e15b18264f7e8a9573d9575cb468dff438e868a8d0528e5fe949cfa11e",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "layer.frag.tgsi": {
+      "bytes": 384,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 0,
+      "sampler_count": 1,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 0,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 1,
+        "push_count": 0,
+        "ubo_mask": 0,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            16
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            16
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": true,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "layer.frag.bin",
+      "source_sha256": "3c900d23ded3c71e6b6ed5ada4c6e038b97d176ec57e91e369d90ffeccbdcb61",
+      "normalized_sha256": "d1ba3ad19fa9ce3a8e398bd5e6abbefa406d491a41e984c366eead36d44fc966",
+      "code_sha256": "3472b6b2ac52cb81536f522ae6d2f760b85822982f52a21796d9dd1c0e678266",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "backdrop.frag.tgsi": {
+      "bytes": 704,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 0,
+      "sampler_count": 2,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 0,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 2,
+        "push_count": 0,
+        "ubo_mask": 0,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            36,
+            14
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": false,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "backdrop.frag.bin",
+      "source_sha256": "b3c55b7a81e71141a5a0563804cb86d911df8c266717d5754842838df0b3f289",
+      "normalized_sha256": "b3c55b7a81e71141a5a0563804cb86d911df8c266717d5754842838df0b3f289",
+      "code_sha256": "0a74bd57827a002828db65c8f59af9a9e6b7efe8cdd4923826f0908277d63f02",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "glass.frag.tgsi": {
+      "bytes": 2144,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 1,
+      "sampler_count": 2,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 1,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 2,
+        "push_count": 0,
+        "ubo_mask": 1,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            16
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            36,
+            16
+          ],
+          [
+            37,
+            14
+          ],
+          [
+            38,
+            16
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": true,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "glass.frag.bin",
+      "source_sha256": "bcc279776f3db6975fd18e083d6a6d390f4318c3fa616831a37dd4fe3435c4c5",
+      "normalized_sha256": "bdaeb07d78e79f1e70943d9c1b25782038945727bad666fefee141853d25a689",
+      "code_sha256": "4bacaaa9e7ffce8e7ede715c02f44488b34770672aaee8bb6d5db2aabf341e38",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    },
+    "blur.frag.tgsi": {
+      "bytes": 1760,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 1,
+      "sampler_count": 1,
+      "attribute_count": 0,
+      "vertex_input_mask": 0,
+      "vertex_sint_mask": 0,
+      "sysval_ubo": 1,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 1,
+        "push_count": 0,
+        "ubo_mask": 1,
+        "contains_barrier": true,
+        "writes_global": false,
+        "varying_inputs": [
+          [
+            32,
+            14
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            39,
+            16
+          ]
+        ],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": false,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "blur.frag.bin",
+      "source_sha256": "a052f0d1b03e93e76c21de4b5e8b8c2b10880569c7ac219c20878b432574bd27",
+      "normalized_sha256": "a052f0d1b03e93e76c21de4b5e8b8c2b10880569c7ac219c20878b432574bd27",
+      "code_sha256": "83017f1e14c4bd027f09f083a2392947065d389eac5f4699ff0284fc61b98a0b",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    }
+  }
+}

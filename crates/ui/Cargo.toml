@@ -1,0 +1,27 @@
+[package]
+name = "gen-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-system = { path = "../system" }
+gen-vector = { path = "../vector" }
+gen-graphics = { path = "../graphics" }
+gen-app-contract = { path = "../app-contract", features = ["metadata"] }
+gen-desktop = { path = "../desktop" }
+gen-hal = { path = "../hal" }
+gen-policy = { path = "../policy" }
+gen-shell = { path = "../shell" }
+zeroize = { version = "=1.9.0", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+gen-vector = { path = "../vector", features = ["compiler"] }
+gen-builtin-apps = { path = "../builtin-apps" }
+gen-uix = { path = "../uix" }
+
+[lints]
+workspace = true
+

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "qemu-virt",
+  "name": "QEMU virt ARM64",
+  "status": "supported",
+  "architecture": "aarch64",
+  "default_variant": "gic2",
+  "display": {
+    "default": "default",
+    "configurable": true
+  },
+  "kernel": {
+    "target": "aarch64-unknown-none-softfloat",
+    "feature": "platform-qemu",
+    "source": "devices/qemu-virt/bsp.rs",
+    "linker": "devices/qemu-virt/linker.ld",
+    "entry": "kernel/src/arch/aarch64/entry.S",
+    "extra_sources": [
+      "devices/qemu-virt/graphics_selftest.rs",
+      "devices/qemu-virt/maintenance_selftest.rs",
+      "kernel/src/arch/aarch64/layout.ld",
+      "devices/qemu-virt/update_selftest.rs"
+    ],
+    "load_start": 1075838976,
+    "load_end": 1109393408,
+    "test_features": [
+      "terminal-maintenance",
+      "el0-selftest",
+      "graphics-selftest",
+      "cpu-scaler-selftest",
+      "device-deadline-selftest",
+      "probe-write-text",
+      "probe-execute-data",
+      "probe-stack-guard",
+      "fine-mapping-selftest",
+      "runtime-lab",
+      "runtime-store-selftest",
+      "runtime-seal-selftest",
+      "maintenance-selftest",
+      "maintenance-failure-selftest",
+      "charge-only-selftest",
+      "charge-boot-selftest",
+      "charge-unplug-selftest",
+      "update-selftest",
+      "update-health-selftest"
+    ]
+  },
+  "variants": {
+    "gic2": {
+      "features": [],
+      "namespace": "qemu-gic2",
+      "gic": 2
+    },
+    "gic3": {
+      "features": [
+        "gic-v3"
+      ],
+      "namespace": "qemu-gic3",
+      "gic": 3
+    }
+  },
+  "deployment": {
+    "adapter": "qemu",
+    "format": "elf64-aarch64",
+    "persistent_writes": false,
+    "machine": "virt-8.2",
+    "cpu": "cortex-a53",
+    "cpus": 1,
+    "memory_mib": 256
+  },
+  "blockers": []
+}

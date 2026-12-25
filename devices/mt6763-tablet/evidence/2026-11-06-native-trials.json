@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "verified_at_utc": "2026-11-06T21:40:17.239614+00:00",
+  "native_execution_confirmed": false,
+  "ogen_installed": false,
+  "hardware_trials": {
+    "ram_visual": "No native pattern observed; installed system returned.",
+    "ram_trace": "No native record recovered; original boot and recovery verified.",
+    "recovery_visual": {
+      "diagnostic_bytes_read_back": true,
+      "native_pattern_observed": false,
+      "original_restored_and_verified": true
+    },
+    "recovery_trace": {
+      "native_trace_recovered": false,
+      "result": "Charging/black screen; physical boot menu used to regain Fastboot.",
+      "original_restored_and_verified": true
+    }
+  },
+  "final_state": {
+    "normal_boot_completed": true,
+    "selinux": "Enforcing",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "boot_unchanged": true,
+    "recovery_restoration_pending": false
+  },
+  "scope": "Only recovery was temporarily written. Boot, bootloader, system, vendor, user data and calibration partitions were not replaced.",
+  "limitations": [
+    "USB acknowledgement does not prove native execution.",
+    "Absence of a RAM trace does not establish the failure stage.",
+    "QEMU diagnostic success does not validate MediaTek firmware or drivers."
+  ]
+}

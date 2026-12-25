@@ -1,0 +1,40 @@
+name: Anomalie
+description: Décrire un défaut reproductible dans OGEN OS ou ses outils.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour une vulnérabilité, suivre SECURITY.md en privé.
+        Ne joindre aucun identifiant, secret, disque, rapport brut ou firmware.
+  - type: input
+    id: revision
+    attributes:
+      label: Révision ou version de l’archive
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Environnement
+      options:
+        - QEMU PC
+        - QEMU mobile ou tablette
+        - Device Lab
+        - Services ou outils hôte
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes minimales et environnement
+      description: Préciser les versions de l’hôte et de QEMU, le profil et les options utiles.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Résultat attendu et résultat observé
+      description: Quelques lignes expurgées suffisent.
+    validations:
+      required: true

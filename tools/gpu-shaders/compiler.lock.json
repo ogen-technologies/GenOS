@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "compiler": "Mesa Panfrost",
+  "version": "24.3.4",
+  "commit": "769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+  "url": "https://codeload.github.com/chaotic-cx/mesa-mirror/tar.gz/769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+  "archive_sha256": "196d77632234c282e939d4814770dff9d775c0f176abebbc25a66160eb83b97e",
+  "archive_max_bytes": 83886080,
+  "runtime_linked": false
+}

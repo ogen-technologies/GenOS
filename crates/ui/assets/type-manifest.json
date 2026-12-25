@@ -1,0 +1,54 @@
+{
+  "source": "Lato / SIL Open Font License 1.1",
+  "pillow": "12.1.1",
+  "fonts_sha256": {
+    "Lato-Regular.ttf": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+    "Lato-Semibold.ttf": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3",
+    "Lato-Light.ttf": "e9d59afb6d9cb9cf6e8d8159d4639d5b577e29efc64a15182f228659cfc1e818"
+  },
+  "styles": [
+    [
+      "Small",
+      "Regular",
+      12
+    ],
+    [
+      "Caption",
+      "Regular",
+      14
+    ],
+    [
+      "Body",
+      "Regular",
+      16
+    ],
+    [
+      "Label",
+      "Semibold",
+      16
+    ],
+    [
+      "Title",
+      "Semibold",
+      22
+    ],
+    [
+      "Heading",
+      "Semibold",
+      30
+    ],
+    [
+      "Hero",
+      "Light",
+      42
+    ],
+    [
+      "Clock",
+      "Light",
+      80
+    ]
+  ],
+  "glyphs": 992,
+  "atlas_bytes": 236604,
+  "atlas_sha256": "a3eec95470e8e7a1a0862ac6e40a3ab7d8d46a7d0c8873e80d2c5b023d534378"
+}

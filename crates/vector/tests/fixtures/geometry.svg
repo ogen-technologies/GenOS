@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <g id="tile" fill="#90e1cb" stroke="#1e596d" stroke-width=".7" stroke-linejoin="round">
+      <path fill-rule="evenodd" d="M0 0h16v16H0Z m4 4v8h8V4z"/>
+    </g>
+  </defs>
+  <use href="#tile" x="3" y="3" transform="rotate(8 11 11)"/>
+  <use href="#tile" x="29" y="5" transform="scale(.9 1.1)" opacity=".65"/>
+  <g fill="none" stroke="#b28de8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 32c2-12 10-12 12-3s9 12 12 0q3-7 7-2t10 2"/>
+    <path d="M5 43a10 5 15 0 1 18-2" stroke-dasharray="2 1" stroke-dashoffset=".5"/>
+    <polyline points="30,40 35,34 39,43 45,38"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+/target/
+/android/.gradle/
+/android/build/
+/android/buildSrc/.gradle/
+/android/buildSrc/build/
+/android/library/build/
+/android/local.properties
+/android/release/

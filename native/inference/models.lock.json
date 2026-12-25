@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "scope": "ogen-local-inference-assets",
+  "assets": {
+    "llama-source": {
+      "kind": "source",
+      "version": "1.0.0",
+      "commit": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28",
+      "license": "MIT",
+      "bytes": 38905965,
+      "sha256": "ae8556670b17c25931cd39eb7c95617650eaf6091bbcff206750583ddde1acb4",
+      "file": "llama-v1.0.0.tar.gz",
+      "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+    },
+    "whisper-source": {
+      "kind": "source",
+      "version": "1.9.5",
+      "commit": "d1be6fde11ac6e0407606b4e42fe72d34add8037",
+      "license": "MIT",
+      "bytes": 9631456,
+      "sha256": "645445da884df6dbd52b30f82d7be7c01d1767c938714e477e786b88d529e9f4",
+      "file": "whisper-v1.9.5.tar.gz",
+      "url": "https://codeload.github.com/ggml-org/whisper.cpp/tar.gz/d1be6fde11ac6e0407606b4e42fe72d34add8037"
+    },
+    "qwen35-2b-q4km": {
+      "kind": "gguf",
+      "version": "Qwen3.5-2B-Q4_K_M",
+      "revision": "bb84e11355a036e28f080c7793fa6d22b7c4e344",
+      "license": "Apache-2.0",
+      "bytes": 1270808032,
+      "sha256": "0bfe35afc9f05b7fac3fa04925e051ac7939a42a8a17ea11afc99701bea826cc",
+      "file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-2B-GGUF/resolve/bb84e11355a036e28f080c7793fa6d22b7c4e344/Qwen3.5-2B-Q4_K_M.gguf"
+    },
+    "whisper-base-multilingual": {
+      "kind": "whisper",
+      "version": "base",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "license": "MIT",
+      "bytes": 147951465,
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "file": "ggml-base.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin"
+    },
+    "kokoro82m-int8": {
+      "kind": "onnx",
+      "version": "Kokoro-82M-v1.0-int8",
+      "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "license": "Apache-2.0",
+      "bytes": 92361116,
+      "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "file": "kokoro82m-int8.onnx",
+      "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx"
+    },
+    "kokoro-ff-siwis": {
+      "kind": "voice-f32le",
+      "version": "ff_siwis",
+      "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "license": "Apache-2.0",
+      "bytes": 522240,
+      "sha256": "a35f5675ad08948e326ae75fd0ea16ba5d0042e4f76b5f3d1df77d0a48c54861",
+      "file": "ff_siwis.bin",
+      "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/ff_siwis.bin"
+    },
+    "qwen35-08b-q4km": {
+      "kind": "gguf",
+      "version": "Qwen3.5-0.8B-Q4_K_M",
+      "revision": "26bab2c9369648924251c0ebb3dae012f5147707",
+      "license": "Apache-2.0",
+      "bytes": 527502816,
+      "sha256": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q4_K_M.gguf"
+    },
+    "qwen25-coder-15b-q4km": {
+      "kind": "gguf",
+      "version": "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M",
+      "revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+      "license": "Apache-2.0",
+      "bytes": 1117320768,
+      "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+    }
+  },
+  "optional_wake_word": {
+    "engine": "MicroWakeWord/TFLiteMicro",
+    "enabled": false,
+    "admitted": false,
+    "reason": "No selected, hashed wake-word model, feature-extractor or native audio capture driver"
+  },
+  "phonemizer": {
+    "engine": "espeak-ng",
+    "admitted": false,
+    "reason": "Engine/data source and restricted native ABI require a separate pinned qualification; never silently replaced by text bytes"
+  },
+  "native_audio_driver_admitted": false,
+  "assets_are_not_vault_records": true
+}

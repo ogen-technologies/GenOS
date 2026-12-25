@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "ogen-offline-mali-research",
+  "abi": 1,
+  "profile": "diagnostic-flat",
+  "requested_gpu_id": 1621098498,
+  "compiler_target": "g71",
+  "compiler_product": 24576,
+  "revision": 2,
+  "compiler": {
+    "schema": 1,
+    "inputs": {
+      "mesa": {
+        "schema": 1,
+        "compiler": "Mesa Panfrost",
+        "version": "24.3.4",
+        "commit": "769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+        "url": "https://codeload.github.com/chaotic-cx/mesa-mirror/tar.gz/769e51468b49b2a42f0a0eaf71cf9eed5ff4e5de",
+        "archive_sha256": "196d77632234c282e939d4814770dff9d775c0f176abebbc25a66160eb83b97e",
+        "archive_max_bytes": 83886080,
+        "runtime_linked": false
+      },
+      "options": [
+        "--buildtype=debug",
+        "--wrap-mode=nofallback",
+        "-Dgallium-drivers=panfrost",
+        "-Dvulkan-drivers=",
+        "-Dplatforms=",
+        "-Dglx=disabled",
+        "-Degl=disabled",
+        "-Dgbm=disabled",
+        "-Dopengl=false",
+        "-Dgles1=disabled",
+        "-Dgles2=disabled",
+        "-Dllvm=disabled",
+        "-Dshared-glapi=disabled",
+        "-Dtools=",
+        "-Dvideo-codecs=",
+        "-Dgallium-vdpau=disabled",
+        "-Dgallium-va=disabled",
+        "-Dlibunwind=disabled",
+        "-Dzstd=disabled"
+      ],
+      "adapter_sha256": {
+        "bridge.c": "ad20b321948d47907096b45b4cd7674d9ed0d21a439f0c53c86ebef375e6a447",
+        "meson.build": "697b0a7188e5ee2ceef13c8b950a527010a07b3e22ab1fa793014aa262611c52",
+        "build.py": "8f1ced24bf58299a377aa3b26a5cfb572b0704c778c29e7b051c6b9afe0f145e"
+      }
+    },
+    "binary_sha256": "2bfead46a873fe231b40567c9c4c85e1d068e9cbda7a428c6f72712cf04b5409",
+    "runtime_linked": false,
+    "hardware_qualified": false
+  },
+  "frontend_sha256": {
+    "compile.py": "e22683658727ac12d6e1bbb06b817f733d86051b329a9dca729c702e0cc24586",
+    "frontend.py": "01f904387cd551c1b978e8cfac31f81455ebab6071fd1f61542da521133a672e",
+    "native_metadata.py": "a8e900e04da06001e2cb127360bc2f97517aa89959f6713c628197ca5cf6ebfa"
+  },
+  "hardware_qualified": false,
+  "runtime_loadable": false,
+  "driver_abi_complete": false,
+  "reproducible": true,
+  "shaders": {
+    "diagnostic-flat.frag.tgsi": {
+      "bytes": 192,
+      "product": 24576,
+      "stage": "fragment",
+      "work_registers": 64,
+      "tls_bytes": 0,
+      "wls_bytes": 0,
+      "first_tag": 0,
+      "ubo_count": 0,
+      "sampler_count": 0,
+      "attribute_count": 0,
+      "sysval_ubo": 0,
+      "sysvals": [],
+      "native": {
+        "schema": 1,
+        "preload": [
+          0,
+          268435456
+        ],
+        "texture_count": 0,
+        "push_count": 0,
+        "ubo_mask": 0,
+        "contains_barrier": false,
+        "writes_global": false,
+        "varying_inputs": [],
+        "varying_outputs": [],
+        "fragment": {
+          "writes_depth": false,
+          "writes_stencil": false,
+          "writes_coverage": false,
+          "can_discard": false,
+          "sample_shading": false,
+          "outputs_written": 1
+        },
+        "blend": [
+          {
+            "type": 160,
+            "format": 1,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          },
+          {
+            "type": 0,
+            "format": 0,
+            "return_offset": 0
+          }
+        ]
+      },
+      "file": "diagnostic-flat.frag.bin",
+      "source_sha256": "09c0d197b6c3d84b6efc44614ce8933bf4199035c67ccc26305a8097eb386c56",
+      "normalized_sha256": "09c0d197b6c3d84b6efc44614ce8933bf4199035c67ccc26305a8097eb386c56",
+      "code_sha256": "4b1a8536de13143ac9cb45d722318e588f7f8c7eabc5b331a69ccc48b6096e16",
+      "entry": 0,
+      "fits_no_spill_contract": true
+    }
+  }
+}

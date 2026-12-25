@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-ram-dtb-handoff-trial",
+  "events": [
+    {
+      "phase": "prepared",
+      "at": "2026-11-06T22:24:43.928732+00:00"
+    },
+    {
+      "phase": "baseline_verified",
+      "at": "2026-11-06T22:24:43.934733+00:00"
+    },
+    {
+      "phase": "enter_bootloader_intent",
+      "at": "2026-11-06T22:24:43.937647+00:00"
+    },
+    {
+      "phase": "ram_boot_intent",
+      "at": "2026-11-06T22:25:04.475538+00:00"
+    },
+    {
+      "phase": "ram_boot_acknowledged",
+      "at": "2026-11-06T22:25:05.843373+00:00"
+    },
+    {
+      "phase": "normal_return_verified",
+      "at": "2026-11-06T22:26:53.776067+00:00"
+    }
+  ],
+  "image_sha256": "33b594bb016a82fa7a10f64cd39e160ea6c1480554810ff46ef9e650ed0edb25",
+  "image_bytes": 638976,
+  "boot_command_acknowledged": true,
+  "partition_writes": false,
+  "normal_return_verified": true,
+  "original_hashes_verified_before_and_after": {
+    "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "lk": "bd3fef353f8114362427b82586079ccaabf1b2abe286dfa08f48bf8330c8415e"
+  },
+  "selinux_after": "Enforcing",
+  "restore_pending": false,
+  "native_execution_confirmed": false,
+  "native_trace_records_before": 0,
+  "native_trace_records_after": 0,
+  "visual_observation": "Observer missed the diagnostic interval and reported the normal startup afterwards.",
+  "conclusion": "No native execution proof; missing retained traces do not identify a fault stage."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "image_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+  "native_ogen_boot": false,
+  "partition_writes": false,
+  "fallback_reboot_returncode": 0,
+  "temporary_boot_command_sent": false,
+  "precondition_failure": "Fresh getvar unlocked did not confirm the expected state; raw response was not retained, so no cause is inferred."
+}

@@ -1,0 +1,49 @@
+# Convenience presets, not a hardware compatibility list. Custom WIDTHxHEIGHT
+# values use exactly the same validation and memory accounting.
+default = "phone-hd"
+
+[profiles.dev]
+size = "480x800"
+description = "Développement léger, format historique"
+
+[profiles.tablet]
+size = "800x1280"
+description = "Tablette de test, proportions conservées"
+
+[profiles.phone-hd]
+size = "720x1600"
+description = "Téléphone 20:9, charge CPU modérée (défaut)"
+
+[profiles.phone-fhd]
+size = "1080x2400"
+description = "Téléphone 20:9, définition Full HD+"
+
+[profiles.phone-qhd]
+size = "1440x3200"
+description = "Téléphone 20:9, définition QHD+"
+
+[profiles.portrait-4k]
+size = "2160x3840"
+description = "Portrait 4K, validation du budget maximal"
+
+[profiles.iphone17-pro]
+size = "1206x2622"
+description = "Format iPhone 17 Pro, portrait"
+
+[profiles.galaxy-s25]
+size = "1080x2340"
+description = "Format Galaxy S25, portrait"
+
+[profiles.galaxy-tab-s9]
+size = "1600x2560"
+description = "Format Galaxy Tab S9, portrait"
+
+[profiles.pc-fhd]
+size = "1920x1080"
+layout = "desktop"
+description = "PC Full HD, interface 150 %, fenêtres natives"
+
+[profiles.pc-ultrawide]
+size = "3440x1440"
+layout = "desktop"
+description = "PC ultralarge 21:9, interface 150 %, fenêtres natives"

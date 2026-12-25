@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "asus-tuf-f15-fx506he",
+  "name": "ASUS TUF Gaming F15 FX506HE, carte révision 1.0",
+  "status": "research",
+  "architecture": "x86_64",
+  "display": {"default": "1920x1080", "configurable": false},
+  "deployment": {"adapter": "unavailable", "persistent_writes": false},
+  "evidence": "devices/asus-tuf-f15-fx506he/DEVICE_LAB.md",
+  "blockers": [
+    "BSP autonome post-UEFI, réservations, ACPI/APIC, SMP, entropie et isolation DMA à porter sur cette carte.",
+    "Chaîne EFI de production approuvée par le firmware, démarrage externe autonome et récupération à qualifier.",
+    "Intel VMD puis NVMe Micron, clavier i8042, pavé ELAN sur I2C et xHCI physiques à prendre en charge.",
+    "Affichage Intel eDP et NVIDIA DP, accélération, réseau, audio et gestion d'énergie à prendre en charge."
+  ]
+}

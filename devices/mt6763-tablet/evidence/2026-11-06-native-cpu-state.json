@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-cpu-handoff-verified",
+  "verified_at_utc": "2026-11-06T23:25:33.932861+00:00",
+  "native_execution_confirmed": true,
+  "ogen_installed": false,
+  "diagnostic_sha256": "78e68cae70c7dce6461a4f852a0a2284a7cdc2c5eb5ef1d64d84b38f022bdaad",
+  "native_payload_sha256": "36983f1b752d37c207880b7c0536e783d3ca316b8e80257069d58e2f13cea7d4",
+  "observation": {
+    "fresh_records": [
+      "OGEN_BOOT_V1 id=00050001 stage=00000010 a=0000000054000000 b=0000000000000008",
+      "OGEN_BOOT_V1 id=00050001 stage=00000012 a=0000000030c50830 b=0000000000c65d40",
+      "OGEN_BOOT_V1 id=00050001 stage=00000013 a=0000000030d00800 b=0000000000000001",
+      "OGEN_BOOT_V1 id=00050001 stage=00000011 a=0000000054000000 b=0000000000000008",
+      "OGEN_BOOT_V1 id=00050001 stage=00000020 a=0000000054000000 b=000000000002519a",
+      "OGEN_BOOT_V1 id=00050001 stage=00000030 a=000000007f140000 b=0000000000000008",
+      "OGEN_BOOT_V1 id=00050001 stage=00000032 a=00000000032d8d1d b=0000000000c65d40"
+    ],
+    "native_execution_observed": true,
+    "entry_el": 2,
+    "entry_sctlr": 818219056,
+    "el1_sctlr": 818939904,
+    "dtb_address": 1409286144,
+    "dtb_bytes": 151962,
+    "timer_hz": 13000000,
+    "cpu_handoff_compatible": true,
+    "first_frame_ticks": 53316893,
+    "last_frame_second": null,
+    "timed_completion_observed": false
+  },
+  "console_before": [
+    "OGEN_BOOT_V1 id=00050001 stage=00000031 a=0000000000000000 b=0000000000000008"
+  ],
+  "console_after": [
+    "OGEN_BOOT_V1 id=00050001 stage=00000010 a=0000000054000000 b=0000000000000008",
+    "OGEN_BOOT_V1 id=00050001 stage=00000012 a=0000000030c50830 b=0000000000c65d40",
+    "OGEN_BOOT_V1 id=00050001 stage=00000013 a=0000000030d00800 b=0000000000000001",
+    "OGEN_BOOT_V1 id=00050001 stage=00000011 a=0000000054000000 b=0000000000000008",
+    "OGEN_BOOT_V1 id=00050001 stage=00000020 a=0000000054000000 b=000000000002519a",
+    "OGEN_BOOT_V1 id=00050001 stage=00000030 a=000000007f140000 b=0000000000000008",
+    "OGEN_BOOT_V1 id=00050001 stage=00000032 a=00000000032d8d1d b=0000000000c65d40",
+    "OGEN_BOOT_V1 id=00050001 stage=00000031 a=0000000000000000 b=0000000000000008"
+  ],
+  "first_frame_ms": 4101.299461538461,
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "limitations": [
+    "The uncached diagnostic first-frame duration is not an OS compositor benchmark.",
+    "No timed-completion record was recovered; PSCI completion and watchdog behavior remain unverified.",
+    "MMU protection tests on the tablet, GIC, touch, production panel, storage and entropy integration remain necessary."
+  ],
+  "host_verification": {
+    "qemu_native_entry_el1_passed": true,
+    "qemu_native_entry_el2_passed": true,
+    "native_clippy_warnings_denied": true,
+    "exact_lk_dtb_and_decompression_passed": true
+  }
+}

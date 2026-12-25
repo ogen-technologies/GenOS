@@ -1,0 +1,4 @@
+interface:
+  display_name: "CRELANDER T40"
+  short_description: "Réparer et maintenir le T40 en sécurité"
+  default_prompt: "Use $crelander-t40 to diagnose, configure, or recover this CRELANDER T40 without risking protected partitions."

@@ -1,0 +1,17 @@
+[package]
+name = "gen-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[dependencies]
+gen-app-contract = { path = "../app-contract" }
+gen-package = { path = "../package" }
+gen-crypto = { path = "../crypto" }
+gen-studio = { path = "../studio" }
+serde_json = { version = "=1.0.145", default-features = false, features = ["alloc"] }
+[dev-dependencies]
+gen-abi = { path = "../abi" }
+[lints]
+workspace = true

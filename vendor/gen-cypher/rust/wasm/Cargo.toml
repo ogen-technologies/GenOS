@@ -1,0 +1,31 @@
+[package]
+name = "gen-cypher-wasm-v3"
+version = "5.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Browser and worker bindings for the Gen Cypher V3 Rust engine"
+license = "ISC"
+publish = false
+
+[lib]
+name = "gen_cypher_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gen-cypher = { path = "..", default-features = false }
+wasm-bindgen = "=0.2.127"
+js-sys = "=0.3.104"
+zeroize = "=1.9.0"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+# The core uses 0.3; PQ dependencies use 0.4 and the AEAD uses 0.2.
+# Every backend explicitly selects Web Crypto on this target only.
+getrandom = { version = "=0.3.4", features = ["wasm_js"] }
+getrandom-02 = { package = "getrandom", version = "=0.2.17", features = ["js"] }
+getrandom-04 = { package = "getrandom", version = "=0.4.3", features = ["wasm_js"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

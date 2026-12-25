@@ -1,0 +1,25 @@
+[package]
+name = "gen-user-counter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[[bin]]
+name = "gen-user-counter"
+path = "src/main.rs"
+test = false
+bench = false
+[features]
+action-caller = []
+action-selftest = []
+action-chain-selftest = ["action-caller"]
+immersive = []
+vectors = []
+# Explicitly opt-in, disposable QEMU Push integration only. Release packages
+# do not register channels or display the fixture's public receipt control.
+notification-fixture = []
+[dependencies]
+gen-app-sdk = { path = "../../crates/app-sdk" }
+[lints]
+workspace = true

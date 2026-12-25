@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 24" preserveAspectRatio="xMaxYMin slice">
+  <defs>
+    <linearGradient id="r" x2=".25" spreadMethod="repeat" gradientTransform="rotate(15)">
+      <stop stop-color="#c5a6ef"/>
+      <stop offset="1" stop-color="#3d838a"/>
+    </linearGradient>
+    <clipPath id="c" transform="translate(1 0)">
+      <path clip-rule="evenodd" d="M0 0H48V24H0Z M24 8v8h8V8z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c)" opacity=".8">
+    <rect width="48" height="24" fill="url(#r)"/>
+    <g style="fill:none;stroke:#ffffff;stroke-width:1.5;stroke-dasharray:3 2;stroke-dashoffset:1;stroke-linecap:round">
+      <path d="M20 3H45V21H20Z"/>
+      <circle cx="12" cy="12" r="8" stroke-dashoffset="2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "bundle": "org.ogen.counter",
+  "name": "Compteur",
+  "description": "Un compteur privé, conservé sur cet appareil.",
+  "version": 1,
+  "abi": 2,
+  "permissions": [
+    "share"
+  ],
+  "dataSchema": 1,
+  "iconColor": 8768437,
+  "fields": [
+    {
+      "key": "count",
+      "label": "Compteur",
+      "kind": "integer",
+      "ttlSeconds": 300
+    }
+  ]
+}

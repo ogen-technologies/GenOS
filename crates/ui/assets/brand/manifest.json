@@ -1,0 +1,18 @@
+{
+  "source": "ogen-technologies.png",
+  "provenance": "Logo supplied by the project owner",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "source_sha256": "f8de34969d3a6dc54c1fc9f6a26fc60570764b7bdef6171e692c8fc1a419b37f",
+  "sprite": "ogen-header.rgba",
+  "size": [
+    28,
+    28
+  ],
+  "format": "RGBA8, straight alpha, row-major",
+  "bytes": 3136,
+  "sha256": "1c1ed6a73e336c203cfa1f960847c6b77c4e3010abc52587d928c52c8e1651b3",
+  "pillow": "12.1.1"
+}

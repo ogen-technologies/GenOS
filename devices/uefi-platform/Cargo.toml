@@ -1,0 +1,20 @@
+[package]
+name = "ogen-uefi-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+r-efi = "=5.3.0"
+gen-boot = { path = "../../crates/boot" }
+
+[[bin]]
+name = "ogen-pc-survey"
+path = "src/bin/survey.rs"
+test = false
+bench = false
+
+[lints]
+workspace = true

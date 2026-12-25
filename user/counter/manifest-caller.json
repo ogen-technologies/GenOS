@@ -1,0 +1,13 @@
+{
+  "bundle": "org.ogen.actions",
+  "name": "Actions",
+  "description": "Exemple natif d’action entre applications.",
+  "version": 1,
+  "abi": 3,
+  "permissions": [
+    "share"
+  ],
+  "dataSchema": 1,
+  "iconColor": 8768437,
+  "fields": []
+}

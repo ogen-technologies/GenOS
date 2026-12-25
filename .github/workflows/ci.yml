@@ -1,0 +1,51 @@
+name: Sources et noyau
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CARGO_BUILD_JOBS: "2"
+      RUST_TEST_THREADS: "2"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Vérifier les sources et l’archive
+        run: |
+          make source-archive
+          (cd artifacts/public && sha256sum -c ogen-os-source.tar.gz.sha256)
+      - name: Tester les outils de publication et le laboratoire hors ligne
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_public_source.py'
+          python3 -m unittest discover -s scripts -p 'test_check_qemu_host.py'
+          python3 -m unittest discover -s scripts -p 'test_discovery_pc.py'
+          python3 -m unittest discover -s scripts -p 'test_pc_native.py'
+          python3 -m unittest discover -s scripts -p 'test_device_lab.py'
+      - name: Installer la chaîne déclarée et récupérer les dépendances
+        run: |
+          rustup show active-toolchain
+          cargo fetch --locked
+      - name: Vérifier le format et le cœur
+        run: |
+          source scripts/env.sh
+          make fmt
+          make verify-core
+      - name: Compiler les deux cartes virtuelles
+        run: |
+          source scripts/env.sh
+          python3 scripts/device.py build --device qemu-virt --variant gic3 --screen galaxy-s25
+          python3 scripts/check_pc_loader.py
+          python3 scripts/device.py build --device qemu-x86-64-uefi --screen pc-fhd --layout desktop

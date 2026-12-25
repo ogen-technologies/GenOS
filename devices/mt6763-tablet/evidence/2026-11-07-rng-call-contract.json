@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "original-kernel-RNG-call-contract",
+  "original_boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+  "kernel_image_sha256": "1e4c55ddb11dbf6f4956a5bc0165e26660d9becd1d22260837d13c573c4b4de7",
+  "calls": [
+    {
+      "caller_offset": 5724560,
+      "helper_offset": 8402204
+    },
+    {
+      "caller_offset": 7945248,
+      "helper_offset": 8402204
+    }
+  ],
+  "command": 3254780472,
+  "magic": 1953656423,
+  "return_registers": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+  ],
+  "device_mutations": false,
+  "entropy_quality_attested": false,
+  "native_rng_verified": false
+}

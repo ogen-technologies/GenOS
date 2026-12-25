@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "diagnostic_sha256": "22572477cec140489690fa0a6c4143fd329715b9fd02bb7655d019d078a01591",
+  "diagnostic_image_readback_verified": true,
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "kind": "native-emmc-configuration-verified",
+  "ogen_installed": false,
+  "observation": {
+    "fault_stage": null,
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "storage_card_info": {
+      "source": "fresh-native-session",
+      "method": "one-block-ext-csd-pio",
+      "phase": 5,
+      "error": 0,
+      "complete": true,
+      "transferred_bytes": 512,
+      "transfer_complete": true,
+      "payload_captured": true,
+      "payload_fields_match": true,
+      "payload_sha256": "727dab8b627327a963c7766e13c37063542432b1aa5959a0914ae25cbb69b574",
+      "response": 2304,
+      "interrupts": 4352,
+      "configuration_restored": true,
+      "sectors_512": 61071360,
+      "capacity_bytes": 31268536320,
+      "revision": 8,
+      "bus_width_code": 0,
+      "timing_code": 1,
+      "partition_access": 0,
+      "sector_size_code": 0,
+      "flash_writes": false,
+      "block_reads": false,
+      "native_block_available": false,
+      "configuration": {
+        "cache_control": 0,
+        "power_off_notification": 0,
+        "native_sector_size_code": 0,
+        "use_native_sector": 0,
+        "partition_config": 72,
+        "card_type": 87,
+        "driver_strength": 31,
+        "write_reliability_parameter": 21,
+        "erase_group_size": 1,
+        "write_protect_group_size": 16,
+        "boot_size_multiplier": 32,
+        "rpmb_size_multiplier": 32,
+        "command6_timeout": 25,
+        "cache_size_register": 4096,
+        "firmware_version_hex": "3131313136342020",
+        "pre_eol_info": 1,
+        "device_life_time_a": 5,
+        "device_life_time_b": 5
+      }
+    }
+  },
+  "comparison_with_installed_os_reference": {
+    "immutable_fields_match": true,
+    "fields": [
+      "revision",
+      "card_type",
+      "driver_strength",
+      "sector_count",
+      "write_protect_group_size",
+      "erase_group_size",
+      "firmware_version"
+    ]
+  },
+  "user_observation": "OGEN visible, full stock home returned, USB reconnected.",
+  "limitations": [
+    "Capacity exposed by the card; not a full-media write/read test.",
+    "No user-sector read or flash write performed by the native diagnostic.",
+    "No native OS volume or permanent installation."
+  ]
+}

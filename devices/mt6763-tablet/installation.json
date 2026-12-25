@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "purpose": "native-core-installation",
+  "persistent_installation": true,
+  "kernel": {
+    "target": "aarch64-unknown-none-softfloat",
+    "feature": "platform-mt6763",
+    "source": "devices/mt6763-tablet/core-preview/bsp.rs",
+    "linker": "devices/mt6763-tablet/core-preview/linker.ld",
+    "entry": "kernel/src/arch/aarch64/entry.S",
+    "extra_sources": [
+      "kernel/src/arch/aarch64/layout.ld",
+      "devices/mt6763-tablet/core-preview/runtime/mod.rs",
+      "devices/mt6763-tablet/core-preview/runtime/trace.rs",
+      "devices/mt6763-tablet/core-preview/runtime/display.rs",
+      "devices/mt6763-tablet/core-preview/runtime/gic.rs",
+      "devices/mt6763-tablet/core-preview/runtime/input_survey.rs",
+      "devices/mt6763-tablet/core-preview/runtime/dependencies.rs",
+      "devices/mt6763-tablet/core-preview/runtime/entropy.rs",
+      "devices/mt6763-tablet/firmware_rng.rs",
+      "devices/mt6763-tablet/core-preview/runtime/owned_volume.rs"
+    ],
+    "load_start": 1075838976,
+    "load_end": 1109393408
+  },
+  "variants": {
+    "enrollment": {
+      "features": [
+        "gic-v3",
+        "development-preview",
+        "development-installation",
+        "device-enrollment"
+      ]
+    },
+    "standalone": {
+      "features": [
+        "gic-v3",
+        "development-preview",
+        "development-installation"
+      ]
+    }
+  }
+}

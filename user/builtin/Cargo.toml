@@ -1,0 +1,17 @@
+[package]
+name = "gen-user-builtin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[[bin]]
+name = "gen-user-builtin"
+path = "src/main.rs"
+test = false
+bench = false
+[dependencies]
+gen-app-sdk = { path = "../../crates/app-sdk" }
+gen-builtin-apps = { path = "../../crates/builtin-apps" }
+[lints]
+workspace = true

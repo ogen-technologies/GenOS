@@ -1,0 +1,29 @@
+[package]
+name = "ogen-t40-irq-selftest"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+build = "build.rs"
+
+[workspace]
+
+[features]
+gpu-spi = []
+
+[dependencies]
+ogen-t40-port = { path = "../port" }
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1
+overflow-checks = true
+debug = 0
+
+[[bin]]
+name = "ogen-t40-irq-selftest"
+path = "src/main.rs"
+test = false
+bench = false

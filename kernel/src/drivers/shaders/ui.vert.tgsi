@@ -1,0 +1,58 @@
+VERT
+DCL IN[0..7]
+DCL OUT[0], POSITION
+DCL OUT[1], GENERIC[0]
+DCL OUT[2], GENERIC[1]
+DCL OUT[3], GENERIC[2]
+DCL OUT[4], GENERIC[3]
+DCL OUT[5], GENERIC[4]
+DCL OUT[6], GENERIC[5]
+DCL OUT[7], GENERIC[6]
+DCL OUT[8], GENERIC[7]
+DCL CONST[0..1]
+DCL TEMP[0..6]
+IMM[0] FLT32 { -1.0, 1.0, 0.0, 1.0 }
+IMM[1] FLT32 { 0.00390625, 0.00392156862745098, 0.01, 2.5 }
+IMM[2] FLT32 { 0.5, 4.0, 5.0, 6.0 }
+I2F TEMP[1], IN[1]
+I2F TEMP[2], IN[4]
+I2F TEMP[3], IN[5]
+I2F TEMP[4], IN[6]
+I2F TEMP[5], IN[7]
+MAD TEMP[0].xy, IN[0].xyyy, TEMP[1].zwww, TEMP[1].xyyy
+MAD OUT[0].xy, TEMP[0].xyyy, CONST[0].xyyy, IMM[0].xyyy
+MOV OUT[0].zw, IMM[0].zzzw
+MOV OUT[1], IN[0]
+MOV OUT[2], TEMP[1]
+MOV OUT[3], IN[2]
+MOV OUT[4], IN[3]
+SGE TEMP[6].x, TEMP[3].zzzz, IMM[2].xxxx
+SLT TEMP[6].y, TEMP[3].zzzz, IMM[1].wwww
+MUL TEMP[6].x, TEMP[6].xxxx, TEMP[6].yyyy
+IF TEMP[6].xxxx
+    MUL TEMP[2], TEMP[2], IMM[1].xxxx
+    MUL TEMP[3].xy, TEMP[3].xyyy, IMM[1].xxxx
+ENDIF
+SEQ TEMP[6].x, TEMP[3].zzzz, IMM[2].yyyy
+IF TEMP[6].xxxx
+    MUL TEMP[2].y, TEMP[2].yyyy, IMM[1].yyyy
+ENDIF
+SEQ TEMP[6].x, TEMP[3].zzzz, IMM[2].wwww
+IF TEMP[6].xxxx
+    MUL TEMP[2].y, TEMP[2].yyyy, IMM[1].xxxx
+    MUL TEMP[2].w, TEMP[2].wwww, IMM[1].zzzz
+    MUL TEMP[3].xy, TEMP[3].xyyy, IMM[1].yyyy
+ENDIF
+SEQ TEMP[6].x, TEMP[3].zzzz, IMM[2].zzzz
+IF TEMP[6].xxxx
+    MUL TEMP[5], TEMP[5], CONST[1].zwzw
+ELSE
+    MUL TEMP[5], TEMP[5], CONST[1].xyxy
+ENDIF
+SUB TEMP[5].y, IMM[0].yyyy, TEMP[5].yyyy
+MOV TEMP[5].w, -TEMP[5].wwww
+MOV OUT[5], TEMP[2]
+MOV OUT[6], TEMP[3]
+MOV OUT[7], TEMP[4]
+MOV OUT[8], TEMP[5]
+END

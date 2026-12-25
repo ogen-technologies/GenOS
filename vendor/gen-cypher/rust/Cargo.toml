@@ -1,0 +1,85 @@
+[package]
+name = "gen-cypher"
+version = "7.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust implementation interoperable with GenCypherSymetric v3"
+license = "ISC"
+publish = false
+
+[workspace]
+members = []
+exclude = ["android/native", "wasm"]
+resolver = "3"
+
+[lib]
+name = "gen_cypher"
+path = "src/lib.rs"
+
+[features]
+default = ["std", "legacy-interop"]
+std = ["blake3/std", "chacha20poly1305/std", "base64/std", "hex/std", "thiserror/std", "getrandom/std"]
+# Raw legacy provisioning is retained for desktop/JS compatibility, excluded from Android/WASM bridges.
+legacy-interop = ["std", "ml-kem/getrandom"]
+
+[[bin]]
+name = "gen-cypher"
+path = "src/bin/gen-cypher.rs"
+required-features = ["std", "legacy-interop"]
+
+[dependencies]
+once_cell = { version = "=1.21.4", default-features = false, features = ["alloc"] }
+blake3 = { version = "=1.8.2", default-features = false, features = ["zeroize", "pure"] }
+chacha20poly1305 = { version = "=0.10.1", default-features = false, features = ["alloc"] }
+hkdf = "=0.12.4"
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "zeroize"] }
+base64 = { version = "=0.22.1", default-features = false, features = ["alloc"] }
+getrandom = "=0.3.4"
+hex = { version = "=0.4.3", default-features = false, features = ["alloc"] }
+ml-kem = { version = "=0.3.2", default-features = false, features = ["zeroize"] }
+sha3 = { version = "=0.10.9", default-features = false, features = ["zeroize"] }
+# Enable erasure of the unchanged FIPS hash implementations used by the PQ dependencies.
+sha3-pq = { package = "sha3", version = "=0.11.0", default-features = false, features = ["zeroize"] }
+shake = { version = "=0.1.0", default-features = false, features = ["zeroize"] }
+sha3-utils = "=0.5.0"
+subtle = { version = "=2.6.1", default-features = false }
+thiserror = { version = "=2.0.20", default-features = false }
+zeroize = { version = "=1.9.0", default-features = false, features = ["derive", "alloc"] }
+
+[dev-dependencies]
+serde_json = "=1.0.145"
+tempfile = "=3.27.0"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = "symbols"
+
+# JNI must never unwind through the VM boundary. The Android bridge catches
+# panics and translates them into a stable Java exception before returning.
+[profile.android-release]
+inherits = "release"
+panic = "unwind"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+# wasm-bindgen consumes metadata before stripping the final module.
+strip = "none"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[profile.dev]
+debug = 1
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

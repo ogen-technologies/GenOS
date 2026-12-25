@@ -1,0 +1,26 @@
+name: Proposition de portage
+description: Discuter d’une nouvelle carte avec des informations publiques.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lire docs/portage-assiste.md. Fournir uniquement une synthèse relue.
+        Exclure les numéros de série, les identifiants uniques, les rapports bruts et les sauvegardes.
+  - type: input
+    id: board
+    attributes:
+      label: Famille, révision publique et architecture
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Composants documentés et sources publiques
+      description: Documents constructeur, interfaces, contrôleurs et limites connues.
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: Inconnues et travaux hors ligne envisageables
+      description: Aucun essai physique n’est requis pour ouvrir cette discussion.

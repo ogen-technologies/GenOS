@@ -1,0 +1,46 @@
+#!/bin/sh
+# Shortcuts only: resolution admission, builds and launch remain in Device Lab.
+set -eu
+GEN_QEMU_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$GEN_QEMU_ROOT"
+
+GEN_QEMU_PROFILE=${1:-pc}
+if [ "$#" -gt 0 ]; then shift; fi
+case "$GEN_QEMU_PROFILE" in
+    help|-h|--help)
+        cat <<'EOF'
+Usage: ./ogen-qemu [pc|pc-wide|mobile|iphone|galaxy|tablet|list|doctor] [options]
+
+  pc       PC x86-64 UEFI, 1920x1080, interface 150 %, fenêtres
+  pc-wide  PC x86-64 UEFI, 3440x1440 (21:9), interface 150 %
+  mobile   Galaxy S25 : 1080x2340 (alias : galaxy)
+  iphone   iPhone 17 Pro : 1206x2622
+  tablet   Galaxy Tab S9 : 1600x2560, portrait
+  list     Tous les profils d'affichage
+  doctor   Vérifier les prérequis locaux pour pc ou mobile, sans lancer de VM
+
+L'environnement local est chargé automatiquement. La compilation est incrémentale.
+--no-build réutilise l'image déjà compilée pour ce format.
+--dry-run affiche la configuration sans compilation ni démarrage.
+--headless démarre sans fenêtre graphique. Ctrl+Alt+G libère la souris.
+PC : --accel auto utilise KVM si accessible ; --accel tcg force l'émulation.
+Sur PC, --frontend auto choisit OpenGL si disponible. --frontend gtk force le rendu logiciel de la fenêtre.
+Les coffres de développement existants sont conservés.
+EOF
+        exit 0 ;;
+    pc|pc-wide|pc-ultrawide|mobile|galaxy|iphone|tablet|list|doctor) ;;
+    *) printf '%s\n' "Profil inconnu : $GEN_QEMU_PROFILE. Utiliser ./ogen-qemu --help." >&2; exit 2 ;;
+esac
+
+. ./scripts/env.sh
+case "$GEN_QEMU_PROFILE" in
+    doctor) exec python3 scripts/check_qemu_host.py "$@" ;;
+    pc) exec python3 scripts/run_pc.py --screen pc-fhd "$@" ;;
+    pc-wide|pc-ultrawide) exec python3 scripts/run_pc.py --screen pc-ultrawide "$@" ;;
+    list) exec python3 scripts/display_profiles.py --list "$@" ;;
+    mobile|galaxy) GEN_QEMU_SCREEN=galaxy-s25 ;;
+    iphone) GEN_QEMU_SCREEN=iphone17-pro ;;
+    tablet) GEN_QEMU_SCREEN=galaxy-tab-s9 ;;
+esac
+exec python3 scripts/device.py deploy --screen "$GEN_QEMU_SCREEN" "$@" \
+    --device qemu-virt --variant gic3

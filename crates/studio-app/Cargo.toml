@@ -1,0 +1,23 @@
+[package]
+name = "gen-studio-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gen-studio = { path = "../studio" }
+gen-project-runtime = { path = "../project-runtime" }
+gen-app-contract = { path = "../app-contract", features = ["metadata"] }
+gen-uix = { path = "../uix" }
+
+[dev-dependencies]
+gen-ui = { path = "../ui" }
+gen-graphics = { path = "../graphics" }
+gen-shell = { path = "../shell" }
+gen-hal = { path = "../hal" }
+gen-desktop = { path = "../desktop" }
+
+[lints]
+workspace = true

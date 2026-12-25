@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "shared-OGEN-kernel-preview-hardware-verified",
+  "verified_at_utc": "2026-11-07T14:25:15.363803+00:00",
+  "native_execution_confirmed": true,
+  "ogen_installed": false,
+  "diagnostic_sha256": "05aa41270efda339fdb0092907f3c3d12d34cee29b90dc2165a6b18f380a6903",
+  "native_payload_sha256": "79b5f418af868554fc0e6a0da6e4e2b6b801f680a3233b5cba6c73dd9029f494",
+  "kernel_elf_sha256": "0e1ea0c10e31e6e3eb36dcfc51f19054cf80e92c15288e717eb0d4fc28ea2e59",
+  "screen_observation": "Utilisateur : interface OGEN visible. Tactile non fonctionnel, pilote natif non raccordé.",
+  "observation": {
+    "fresh_records": [
+      "OGEN_BOOT_V1 id=00050001 stage=00000001 a=994a353927cd258d b=250b995fa10fb943",
+      "OGEN_BOOT_V1 id=00050001 stage=0000008a a=0000000054000000 b=000000000002519e",
+      "OGEN_BOOT_V1 id=00050001 stage=0000008b a=0000000000c65d40 b=0000000030d00800",
+      "OGEN_BOOT_V1 id=00050001 stage=0000008c a=000000007f140000 b=0000000000db0000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000090 a=0000000040200000 b=0000000045200000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000096 a=0000000042200000 b=0000000003000000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000091 a=0000000030d8181d b=0000000040200000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000093 a=0000000000c65d40 b=0000000000000001",
+      "OGEN_BOOT_V1 id=00050001 stage=00000095 a=0000000000000320 b=0000000000000500",
+      "OGEN_BOOT_V1 id=00050001 stage=00000092 a=0000000000000001 b=0000000000000040",
+      "OGEN_BOOT_V1 id=00050001 stage=00000094 a=000000000000000d b=0000000000515a5c",
+      "OGEN_BOOT_V1 id=00050001 stage=00000031 a=000000000000002d b=0000000000000031",
+      "OGEN_BOOT_V1 id=00050001 stage=00000097 a=0000000022df8b20 b=00000000000005a0"
+    ],
+    "diagnostic_session_matched": true,
+    "firmware_handoff_parsed": true,
+    "retained_memory_contract_accepted": true,
+    "core_preparation_reached": true,
+    "fault_stage": null,
+    "exception": null,
+    "entropy_adapter_ready": true,
+    "native_execution_observed": true,
+    "shared_core_first_frame": true,
+    "shared_core_main_loop": true,
+    "timer_irqs_at_ready": 13,
+    "ready_elapsed_ticks": 5331548,
+    "preview_duration_completed": true,
+    "production_installed": false,
+    "input_available": false,
+    "system_volume_owned": false
+  },
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "limitations": [
+    "Retained framebuffer only: no native panel initialization, vblank, suspend or resume.",
+    "No touch driver, storage volume or network is exposed.",
+    "Finite firmware RNG health tests do not attest unpredictability or min-entropy.",
+    "No permanent OS installation or secure-boot validation."
+  ]
+}

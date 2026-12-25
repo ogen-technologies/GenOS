@@ -1,0 +1,27 @@
+[package]
+name = "gen-app-tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[dependencies]
+gen-vector = { path = "../../crates/vector", features = ["compiler"] }
+gen-app-contract = { path = "../../crates/app-contract", features = ["metadata"] }
+gen-apps = { path = "../../crates/apps" }
+gen-crypto = { path = "../../crates/crypto", features = ["std"] }
+gen-package = { path = "../../crates/package" }
+gen-runtime = { path = "../../crates/runtime" }
+gen-host = { path = "../../crates/host" }
+gen-cloud = { path = "../../crates/cloud" }
+gen-store = { path = "../../crates/store" }
+gen-studio = { path = "../../crates/studio" }
+gen-system = { path = "../../crates/system" }
+base64ct = { version = "=1.8.3", features = ["alloc"] }
+serde_json = "=1.0.145"
+zeroize = { version = "=1.9.0", features = ["alloc"] }
+libc = "=0.2.191"
+[dev-dependencies]
+gen-abi = { path = "../../crates/abi" }
+[lints]
+workspace = true

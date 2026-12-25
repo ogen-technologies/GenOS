@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-I2C-touch-checkpoint",
+  "native_touch_verified": false,
+  "ogen_installed": false,
+  "diagnostic_sha256": "54006654b0d79b9510d7eceb4c77bb6f08ab1a10300534086220217d1bb0cf35",
+  "observation": {
+    "fresh_records": [
+      "OGEN_BOOT_V1 id=00050001 stage=00000001 a=4abc42430f978c6b b=37e35899f0a551ed",
+      "OGEN_BOOT_V1 id=00050001 stage=00000094 a=000000000000000d b=0000000000505df9",
+      "OGEN_BOOT_V1 id=00050001 stage=00000031 a=0000000000000000 b=0000000000000003",
+      "OGEN_BOOT_V1 id=00050001 stage=000000a5 a=0000000000000001 b=0000000000000000",
+      "OGEN_BOOT_V1 id=00050001 stage=000000a0 a=0000000000000000 b=0000000000000000",
+      "OGEN_BOOT_V1 id=00050001 stage=000000a1 a=0000000000000100 b=0000000000001303",
+      "OGEN_BOOT_V1 id=00050001 stage=000000a2 a=0000000000000000 b=0000000000000006",
+      "OGEN_BOOT_V1 id=00050001 stage=000000a6 a=0000000000000000 b=0000000000000000",
+      "OGEN_BOOT_V1 id=00050001 stage=00000097 a=0000000022dec8e4 b=00000000000005a0"
+    ],
+    "diagnostic_session_matched": true,
+    "firmware_handoff_parsed": true,
+    "retained_memory_contract_accepted": true,
+    "core_preparation_reached": true,
+    "fault_stage": null,
+    "touch_transport_survey": {
+      "clock_before": 0,
+      "clock_active": 0,
+      "clock_restored": true,
+      "status_register": 0,
+      "transport_error": 6,
+      "firmware_ready": false,
+      "chip_id": null,
+      "heartbeat": null,
+      "frame_read_ok": false,
+      "contact_count": null,
+      "frame_error": null,
+      "native_ui_input_available": false
+    },
+    "exception": null,
+    "entropy_adapter_ready": true,
+    "native_execution_observed": true,
+    "shared_core_first_frame": true,
+    "shared_core_main_loop": true,
+    "timer_irqs_at_ready": 13,
+    "ready_elapsed_ticks": 5266937,
+    "preview_duration_completed": true,
+    "production_installed": false,
+    "input_available": false,
+    "system_volume_owned": false
+  },
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "interpretation": "Native controller MMIO accessible; bounded transfer ends in ACK/HS-NACK/arbitration error class. Declared GPIO10 reset output read low. GPIO/firmware reactivation remains to be tested."
+}

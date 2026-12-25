@@ -1,0 +1,25 @@
+[package]
+name = "gen-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+[dependencies]
+gen-system = { path = "../system" }
+gen-app-contract = { path = "../app-contract", features = ["metadata"] }
+gen-apps = { path = "../apps" }
+gen-policy = { path = "../policy" }
+gen-crypto = { path = "../crypto" }
+gen-package = { path = "../package" }
+gen-storage = { path = "../storage" }
+gen-hal = { path = "../hal" }
+gen-telephony = { path = "../telephony" }
+gen-studio = { path = "../studio" }
+gen-assistant = { path = "../assistant" }
+zeroize = { version = "=1.9.0", default-features = false, features = ["alloc"] }
+sha2 = { version = "=0.11.0", default-features = false, features = ["zeroize"] }
+[lints]
+workspace = true
+[dev-dependencies]
+gen-abi = { path = "../abi" }

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "diagnostic_sha256": "ffc97db7f126af0053011ae5cad36ad224f6f6c50de2740d57fa839f0cdbbf87",
+  "diagnostic_image_readback_verified": true,
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "kind": "native-guided-touch-calibration",
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "touch_calibration": {
+      "kind": "five-point-affine",
+      "width": 800,
+      "height": 1280,
+      "complete": true,
+      "source": "guided-native",
+      "completed_targets": 5,
+      "retries": 0,
+      "anchors": [
+        {
+          "index": 0,
+          "raw": [
+            231,
+            754
+          ],
+          "target": [
+            100,
+            160
+          ]
+        },
+        {
+          "index": 1,
+          "raw": [
+            212,
+            110
+          ],
+          "target": [
+            699,
+            160
+          ]
+        },
+        {
+          "index": 2,
+          "raw": [
+            1464,
+            764
+          ],
+          "target": [
+            100,
+            1119
+          ]
+        },
+        {
+          "index": 3,
+          "raw": [
+            1454,
+            112
+          ],
+          "target": [
+            699,
+            1119
+          ]
+        },
+        {
+          "index": 4,
+          "raw": [
+            837,
+            441
+          ],
+          "target": [
+            400,
+            640
+          ]
+        }
+      ],
+      "validation_residual_sq": 113,
+      "hal_delivered": {
+        "down": 12,
+        "up": 12,
+        "move": 16,
+        "cancel": 0
+      },
+      "rejected_raw_records": 6
+    },
+    "input_available": true,
+    "device_lab_findings": []
+  },
+  "user_observation": "Five targets completed, OGEN buttons responsive, normal home returned and USB reconnected."
+}

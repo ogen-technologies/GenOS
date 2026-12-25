@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "scope": "tablet-only",
+  "milestones": [
+    {
+      "id": "recovery",
+      "state": "hardware-verified",
+      "depends_on": [],
+      "acceptance": "Recovery original relu intégralement, boot inchangé, démarrage normal et accès Fastboot physique retrouvés."
+    },
+    {
+      "id": "handoff",
+      "state": "hardware-verified",
+      "depends_on": [
+        "recovery"
+      ],
+      "acceptance": "Transfert ARM64 natif établi : motif Rust stable observé, trace première image EL2 récupérée et diagnostic relu exactement ; recovery restauré et boot inchangé.",
+      "hardware_evidence": "evidence/2026-11-06-native-first-success.json"
+    },
+    {
+      "id": "entry",
+      "state": "hardware-verified",
+      "depends_on": [
+        "handoff"
+      ],
+      "acceptance": "Trace Rust fraîche sur la tablette : EL, SCTLR, DTB et fréquence timer. Aucun succès déduit de fastboot OKAY.",
+      "hardware_evidence": "evidence/2026-11-06-native-cpu-state.json"
+    },
+    {
+      "id": "watchdog-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "entry"
+      ],
+      "acceptance": "Configuration héritée préservée ; 1 501 rechargements et 15 secondes de progression, puis délai de reset de 12 secondes achevé. Recovery restauré avec relecture complète.",
+      "hardware_evidence": "evidence/2026-11-07-watchdog-gic.json"
+    },
+    {
+      "id": "paging-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "entry"
+      ],
+      "acceptance": "Diagnostic isolé : dix sondes AT réussies sur Cortex-A53, MMU et caches actifs, garde et EL0 refusés ; recovery restauré avec relecture complète. Ne valide pas encore la mémoire du noyau complet.",
+      "hardware_evidence": "evidence/2026-11-07-native-memory.json"
+    },
+    {
+      "id": "timer-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "paging-checkpoint",
+        "watchdog-checkpoint"
+      ],
+      "acceptance": "Cent IRQ PPI30 reçues et acquittées sur CPU0 en 13 000 214 ticks à 13 MHz ; aucune IRQ inattendue, arrêt du timer et restauration relue. Groupes sécurisés préservés.",
+      "hardware_evidence": "evidence/2026-11-07-native-timer.json"
+    },
+    {
+      "id": "rng-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "timer-checkpoint"
+      ],
+      "acceptance": "Appel firmware RNG exact : 32 blocs distincts, contrôles de blocage réussis, aucun échantillon exporté ni clé créée. Restauration relue. Ne certifie pas la qualité cryptographique de la source.",
+      "hardware_evidence": "evidence/2026-11-07-native-rng.json"
+    },
+    {
+      "id": "core-preview",
+      "state": "hardware-verified",
+      "depends_on": [
+        "entry",
+        "paging-checkpoint",
+        "watchdog-checkpoint",
+        "timer-checkpoint",
+        "rng-checkpoint"
+      ],
+      "acceptance": "Noyau commun et UI OGEN observés sur la tablette : nonce frais, MMU/cache actifs, première image, boucle principale, 1 440 IRQ timer et 45 secondes sans faute ; recovery original relu. Tactile et stockage non disponibles.",
+      "hardware_evidence": "evidence/2026-11-07-native-core-preview.json"
+    },
+    {
+      "id": "kernel-window",
+      "state": "observed",
+      "depends_on": [
+        "entry"
+      ],
+      "acceptance": "Réservation kernel_addr_mb de 200 Mio recoupée avec le LK exact et ses journaux ; délimiter les revendications du noyau complet et vérifier leur propriété à l’intégration.",
+      "evidence": "evidence/2026-11-07-lk-kernel-window.json"
+    },
+    {
+      "id": "memory",
+      "state": "host-tested",
+      "depends_on": [
+        "entry",
+        "kernel-window"
+      ],
+      "acceptance": "Résoudre les 5 réservations dynamiques ; établir image, DTB, EL0, heap et DMA disjoints. Vérifier les protections réelles avant intégration au noyau."
+    },
+    {
+      "id": "paging",
+      "state": "host-tested",
+      "depends_on": [
+        "memory",
+        "paging-checkpoint"
+      ],
+      "acceptance": "Tables 4 Kio et fautes CPU validées sous QEMU EL1/EL2 ; intégrer les réservations et confirmer les protections sur la tablette avant raccordement au noyau."
+    },
+    {
+      "id": "console",
+      "state": "host-tested",
+      "depends_on": [
+        "entry"
+      ],
+      "acceptance": "UART0 observable, brochage et horloge établis, sortie bornée sans modifier les diviseurs du firmware."
+    },
+    {
+      "id": "interrupts",
+      "state": "host-tested",
+      "depends_on": [
+        "entry",
+        "memory",
+        "timer-checkpoint"
+      ],
+      "acceptance": "État de sécurité GICv3, PPI timer, redistributor CPU0 et acquittements prouvés ; autres cœurs maintenus hors ligne.",
+      "hardware_observation": "evidence/2026-11-07-watchdog-gic.json"
+    },
+    {
+      "id": "scanout",
+      "state": "host-tested",
+      "depends_on": [
+        "entry",
+        "memory"
+      ],
+      "acceptance": "Pixels natifs visibles sur une surface réellement scannée ; format, couches, cache et durée de vie établis."
+    },
+    {
+      "id": "panel",
+      "state": "missing",
+      "depends_on": [
+        "scanout",
+        "interrupts"
+      ],
+      "acceptance": "Séquence dalle/DSI/alimentation connue, présentation synchronisée, veille et réveil sans corruption."
+    },
+    {
+      "id": "touch-transport-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "core-preview"
+      ],
+      "acceptance": "Quatre cas natifs indépendants : les diviseurs de l’original passent lecture/écriture/relecture et reset ; le réglage conservateur échoue sur E0=88. Microcode exact chargé et B0 prêt, chip5091a6a6, trames et contacts bruts confirmés. Calibration et HAL restent à valider.",
+      "hardware_evidence": "evidence/2026-11-07-native-touch-transport-matrix.json"
+    },
+    {
+      "id": "touch-calibration-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "touch-transport-checkpoint"
+      ],
+      "acceptance": "Cinq cibles natives validées sans reprise, erreur max113 pixels carrés sur deux contrôles indépendants ; 12 appuis complets, 16 déplacements et zéro annulation consommés par la HAL. Réactivité UI confirmée. Profil exporté, boot/recovery restaurés et relus. Stockage natif toujours indisponible.",
+      "hardware_evidence": "evidence/2026-11-07-native-touch-calibration.json"
+    },
+    {
+      "id": "touch",
+      "state": "missing",
+      "depends_on": [
+        "panel",
+        "interrupts"
+      ],
+      "acceptance": "Variante GSL et firmware exacts, I2C/IRQ/reset/alimentation ; événements neutres HAL et annulation au verrouillage."
+    },
+    {
+      "id": "power",
+      "state": "host-tested",
+      "depends_on": [
+        "entry",
+        "interrupts",
+        "watchdog-checkpoint"
+      ],
+      "acceptance": "Bouton physique, watchdog, batterie, charge, extinction et reprise validés ; pas de registres PMIC supposés."
+    },
+    {
+      "id": "touch-profile-reuse-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "touch-calibration-checkpoint"
+      ],
+      "acceptance": "Profil tactile mesuré réutilisé au démarrage sans cibles ; 38 Down, 36 Up, 50 Move et 2 Cancel consommés par la HAL. UI réactive et 45 secondes sans faute, restauration des originaux relue. Valide uniquement cet exemplaire et son profil.",
+      "hardware_evidence": "evidence/2026-11-07-native-touch-reuse-msdc.json"
+    },
+    {
+      "id": "storage-controller-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "core-preview"
+      ],
+      "acceptance": "MSDC0 accessible et au repos : horloges actives, mode SD/MMC et PIO hérités, FIFO vide, DMA inactif, IRQ masquées ; onze mots lus sans écriture de registre ni commande carte. Ne valide aucune lecture ou écriture eMMC.",
+      "hardware_evidence": "evidence/2026-11-07-native-touch-reuse-msdc.json"
+    },
+    {
+      "id": "storage-read-transport-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-controller-checkpoint"
+      ],
+      "acceptance": "CMD8 natif : 512 octets reçus, R1=0900, IRQ commande/données=1100, aucune erreur contrôleur et configuration restituée. Validation du contenu rejetée (11), champs non collectés ; cela prouve le transfert, aucune géométrie, lecture de secteur ou persistance.",
+      "hardware_evidence": "evidence/2026-11-07-native-emmc-transport.json"
+    },
+    {
+      "id": "storage-card-info-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-read-transport-checkpoint"
+      ],
+      "acceptance": "Configuration EXT_CSD complète de 512 octets reçue et décodée : 61 071 360 secteurs de 512 octets exposés, révision 8, zone utilisateur sélectionnée, cache désactivé au handoff. Fragments et champs recoupés, empreinte vérifiée ; 45 secondes sans faute et originaux restaurés/relus. Aucune lecture de secteur utilisateur ou écriture native.",
+      "hardware_evidence": "evidence/2026-11-07-native-emmc-configuration.json"
+    },
+    {
+      "id": "storage-bounded-read-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-card-info-checkpoint"
+      ],
+      "acceptance": "67 lectures natives CMD17 de 512 octets terminées et configuration restituée 67 fois ; bornes contrôlées, aucune écriture flash. UI OGEN pendant 45 secondes sans faute, originaux restaurés et relus. Ne valide ni écriture, ni durabilité, ni volume système.",
+      "hardware_evidence": "evidence/2026-11-07-native-gpt-layout.json"
+    },
+    {
+      "id": "storage-layout-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-bounded-read-checkpoint"
+      ],
+      "acceptance": "MBR protecteur, deux en-têtes et deux tableaux GPT complets validés : 35 partitions disjointes et GUID de partitions uniques non nuls, CRC ce949110 identiques à la référence du même exemplaire. GUID disque nul observé sous politique explicite de diagnostic T40 ; aucune identité ou propriété de volume n'en découle.",
+      "hardware_evidence": "evidence/2026-11-07-native-gpt-layout.json"
+    },
+    {
+      "id": "storage-write-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-layout-checkpoint"
+      ],
+      "acceptance": "Trois CMD24 sur deux secteurs de données d'un fichier jetable validés : programmation acquittée trois fois, première donnée restaurée, marqueur relu après reset, 16 Kio et octets de garde conformes, inode supprimé. UI OGEN pendant 45 secondes sans faute ; originaux restaurés et relus. Ne valide ni perte d'alimentation, ni volume OGEN.",
+      "hardware_evidence": "evidence/2026-11-08-native-file-write.json"
+    },
+    {
+      "id": "storage-volume-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "storage-write-checkpoint"
+      ],
+      "acceptance": "Volume fichier de 1 Mio et deux gardes de 4 Kio validés sur la tablette : 513 lectures, 259 écritures, cinq barrières de durabilité, deux générations gen-storage/gen-cypher v7 authentifiées après remontage puis reset physique. Durée native 1,53 s avec Argon2id 32 Mio/trois passages inchangé. Inode retiré et boot/recovery originaux relus conformes. Ne valide ni volume système permanent, ni coupure d’alimentation.",
+      "hardware_evidence": "evidence/2026-11-08-native-encrypted-volume.json"
+    },
+    {
+      "id": "storage",
+      "state": "missing",
+      "depends_on": [
+        "memory",
+        "interrupts",
+        "power",
+        "storage-write-checkpoint",
+        "storage-volume-checkpoint"
+      ],
+      "acceptance": "Lecture diagnostique et plan GPT validés séparément ; intégrer le pilote MSDC/eMMC, l'écriture durable et les tests de coupure sur un volume OGEN explicitement borné. Les montages de l'ancien OS ne valent pas autorisation de réutilisation ; partitions firmware/calibration exclues."
+    },
+    {
+      "id": "entropy",
+      "state": "host-tested",
+      "depends_on": [
+        "entry",
+        "rng-checkpoint"
+      ],
+      "acceptance": "Source matérielle documentée et testée, erreurs fermées ; aucune dérivation d'entropie depuis timer ou identifiants."
+    },
+    {
+      "id": "isolation",
+      "state": "missing",
+      "depends_on": [
+        "memory",
+        "paging",
+        "interrupts",
+        "storage",
+        "entropy"
+      ],
+      "acceptance": "W^X, gardes, isolation EL0 et DMA, révocation des accès et coffre gen-cypher rejoués sur la carte."
+    },
+    {
+      "id": "integration",
+      "state": "missing",
+      "depends_on": [
+        "panel",
+        "touch",
+        "power",
+        "isolation"
+      ],
+      "acceptance": "Composition gen_hal::Platform sans spécificité MediaTek dans l'UI ou les services ; tests QEMU GIC2/GIC3 conservés."
+    },
+    {
+      "id": "boot-return-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "core-preview"
+      ],
+      "acceptance": "Retour natif RTC/PSCI vers Fastboot validé : OGEN pendant 45 secondes, bit RTC préparé sans erreur, disparition du chargeur initial puis même chargeur observé après le délai, sans sélection physique. Marqueurs de session fraîche relus après restauration et relecture intégrale boot/recovery. Aucune donnée utilisateur modifiée.",
+      "hardware_evidence": "evidence/2026-11-08-native-fastboot-return.json"
+    },
+    {
+      "id": "normal-boot-checkpoint",
+      "state": "hardware-verified",
+      "depends_on": [
+        "boot-return-checkpoint"
+      ],
+      "acceptance": "Noyau commun et UI OGEN validés depuis boot : session fraîche, MMU/heap et première image acceptés, boucle de 45 secondes sans faute, retour RTC/Fastboot automatique. Boot original restauré ; boot et recovery relus intégralement conformes. Recovery et userdata non écrits pendant cet essai. Le volume persistant et l’installation permanente restent à intégrer.",
+      "hardware_evidence": "evidence/2026-11-08-native-normal-boot.json"
+    },
+    {
+      "id": "owned-volume-checkpoint",
+      "state": "host-tested",
+      "depends_on": [
+        "normal-boot-checkpoint",
+        "storage-volume-checkpoint"
+      ],
+      "acceptance": "Variante native explicite : capacité et double GPT vérifiés, préimage de userdata liée, préfixe 264 secteurs contrôlé et ancre écrite en dernier. Première configuration depuis le vrai volume après relecture ; aucun formatage implicite dans la version permanente."
+    },
+    {
+      "id": "permanent-boot-checkpoint",
+      "state": "host-tested",
+      "depends_on": [
+        "owned-volume-checkpoint"
+      ],
+      "acceptance": "Version sans reset chronométré et sans provisionnement, démarrage après reset et montage de la même ancre, interface tactile observée au-delà de 60 secondes. Journal sélectionné et parcours de récupération distinct des diagnostics."
+    },
+    {
+      "id": "deployment",
+      "state": "missing",
+      "depends_on": [
+        "integration",
+        "recovery"
+      ],
+      "acceptance": "Image complète bootable, mise à jour interrompue et restauration vérifiées ; promotion explicite du profil de recherche après ces preuves."
+    }
+  ],
+  "evidence_binding": {
+    "partition_hashes": {
+      "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+      "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+      "lk": "bd3fef353f8114362427b82586079ccaabf1b2abe286dfa08f48bf8330c8415e"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "date": "2026-11-06",
+  "ogen_installed": false,
+  "native_ogen_boot": false,
+  "partition_write_commands_sent": false,
+  "root_requested_for_read_only_snapshot": true,
+  "final_observation": {
+    "sys.boot_completed": "1",
+    "ro.product.board": "k63v2_64_bsp",
+    "ro.hardware": "mt6763",
+    "ro.boot.flash.locked": "0",
+    "selinux": "Enforcing",
+    "phh_on_boot": "stopped",
+    "camera_maintenance_process_present": true,
+    "audio_maintenance_process_present": true,
+    "adb_uid": 2000
+  },
+  "validation": {
+    "host_tool_tests_passed": 51,
+    "qemu_gic3_functional_boot_passed": true,
+    "supplied_reference_manifests_passed_after_move": true,
+    "temporary_root_directory_removed": true
+  }
+}

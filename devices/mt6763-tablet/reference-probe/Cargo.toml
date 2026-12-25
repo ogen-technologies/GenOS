@@ -1,0 +1,35 @@
+[package]
+name = "ogen-t40-reference-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+license = "GPL-3.0-only"
+publish = false
+autobins = false
+
+[workspace]
+
+[features]
+native = []
+charger-readback = []
+charger-log = []
+retained-ogen = []
+
+[dependencies]
+sha2 = { version = "=0.10.9", default-features = false }
+
+[[bin]]
+name = "ogen-reference-probe"
+path = "src/main.rs"
+required-features = ["native"]
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1
+overflow-checks = true

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "qemu-x86-64-uefi",
+  "name": "QEMU q35 x86-64 UEFI",
+  "status": "supported",
+  "architecture": "x86_64",
+  "default_variant": "default",
+  "display": {
+    "default": "1280x800",
+    "configurable": true
+  },
+  "kernel": {
+    "target": "x86_64-unknown-none",
+    "feature": "platform-qemu-x86-64",
+    "source": "devices/qemu-x86-64-uefi/bsp.rs",
+    "linker": "devices/qemu-x86-64-uefi/linker.ld",
+    "entry": "kernel/src/arch/x86_64/entry.S",
+    "extra_sources": [
+      "kernel/src/arch/x86_64/layout.ld",
+      "devices/uefi-loader/Cargo.toml",
+      "devices/uefi-loader/build.rs",
+      "devices/uefi-loader/src/main.rs",
+      "devices/uefi-loader/src/graphics.rs",
+      "devices/uefi-platform/Cargo.toml",
+      "devices/uefi-platform/src/lib.rs",
+      "crates/boot/src/acpi.rs",
+      "crates/boot/src/uefi.rs",
+      "crates/boot/src/uefi/inference.rs",
+      "tools/pc-image/Cargo.toml",
+      "tools/pc-image/src/main.rs",
+      "tools/pc-image/src/lib.rs",
+      "devices/support/pc.py",
+      "devices/support/pc_display.py",
+      "devices/support/pc_payload.py",
+      "devices/qemu-x86-64-uefi/boot_layout.rs"
+    ],
+    "load_start": 33554432,
+    "load_end": 99614720,
+    "test_features": [
+      "terminal-maintenance",
+      "el0-selftest",
+      "probe-write-text",
+      "probe-execute-data",
+      "probe-stack-guard",
+      "pc-e1000e",
+      "pc-external-selftest",
+      "pc-rdseed",
+      "device-deadline-selftest",
+      "pc-network-selftest",
+      "pc-nvme-selftest",
+      "pc-input-selftest"
+      ,"inference-selftest"
+    ]
+  },
+  "variants": {
+    "default": {
+      "features": [],
+      "namespace": "qemu-x86-64-uefi-default",
+      "gic": null
+    },
+    "inference-preview": {
+      "features": ["native-inference","inference-small"],
+      "namespace": "qemu-x86-64-uefi-inference-preview",
+      "gic": null
+    },
+    "inference-2b-preview": {
+      "features": ["native-inference"],
+      "namespace": "qemu-x86-64-uefi-inference-2b-preview",
+      "gic": null
+    },
+    "inference-avx2-preview": {
+      "features": ["native-inference","inference-small","inference-avx2"],
+      "namespace": "qemu-x86-64-uefi-inference-avx2-preview",
+      "gic": null
+    }
+  },
+  "deployment": {
+    "adapter": "qemu-uefi",
+    "format": "elf64-x86_64",
+    "persistent_writes": false,
+    "machine": "pc-q35-10.2",
+    "cpu": "qemu64",
+    "cpus": 1,
+    "memory_mib": 512
+  },
+  "blockers": []
+}

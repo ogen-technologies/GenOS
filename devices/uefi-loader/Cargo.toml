@@ -1,0 +1,25 @@
+[package]
+name = "ogen-uefi-loader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+[[bin]]
+name = "BOOTX64"
+path = "src/main.rs"
+test = false
+bench = false
+[features]
+native-inference = []
+[dependencies]
+ogen-uefi-platform = { path = "../uefi-platform" }
+r-efi = "=5.3.0"
+gen-boot = { path = "../../crates/boot" }
+gen-crypto = { path = "../../crates/crypto" }
+[lints]
+workspace = true
+[dependencies.getrandom_error]
+package = "getrandom"
+version = "=0.3.4"

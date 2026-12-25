@@ -1,0 +1,31 @@
+{
+  "name": "@ogen-os/store",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=26.13.0 <27"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run generate && node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
+    "test": "node --test --test-isolation=none dist/tests/*.test.js",
+    "start": "NODE_ENV=production node scripts/start.cjs",
+    "format": "prettier --write \"src/**/*.{ts,mts}\" \"tests/**/*.ts\" \"scripts/*.cjs\" gen-config.js",
+    "format:check": "prettier --check \"src/**/*.{ts,mts}\" \"tests/**/*.ts\" \"scripts/*.cjs\" gen-config.js"
+  },
+  "dependencies": {
+    "@ogen-technologies/gen-cypher": "latest",
+    "@ogen-technologies/gen-node": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "prettier": "latest",
+    "ts-node": "latest",
+    "tsc-alias": "latest",
+    "tsconfig-paths": "latest",
+    "typescript": "latest"
+  }
+}

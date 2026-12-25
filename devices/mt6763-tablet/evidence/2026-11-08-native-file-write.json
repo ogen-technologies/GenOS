@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-disposable-file-write-verified",
+  "diagnostic_sha256": "599310eb2657e6e519e35be27f4f29133464a7591f8920add659fff62819d703",
+  "fresh_native_session": true,
+  "diagnostic_image_readback_verified": true,
+  "restoration_verified": true,
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "scope": "two-sectors-in-owned-disposable-file-data",
+    "fixture_bytes": 16384,
+    "sector_bytes": 512,
+    "writable_sectors": 2,
+    "maximum_writes": 3,
+    "native_write_phase": 5,
+    "native_write_error": 0,
+    "successful_writes": 3,
+    "card_ready_writes": 3,
+    "configuration_restored_writes": 3,
+    "successful_readbacks_and_partition_entry_reads": 6,
+    "transferred_bytes_per_write": 512,
+    "last_command_response_hex": "0900",
+    "last_card_status_response_hex": "0900",
+    "last_interrupts_hex": "1100",
+    "card_cache_control_at_handoff": 0,
+    "first_sector_pattern_read_and_original_restored": true,
+    "second_sector_marker_read_in_native_session": true,
+    "scope_matches_immutable_selected_unit_fixture": true,
+    "native_block_available": false,
+    "system_volume_owned": false,
+    "power_loss_tested": false
+  },
+  "post_reset_verification": {
+    "extent_and_inode_unchanged": true,
+    "entire_file_matches_expected": true,
+    "raw_sectors_match_expected": true,
+    "file_matches_raw_sectors": true,
+    "guard_bytes_verified": true,
+    "marker_persisted": true,
+    "fixture_removed": true
+  },
+  "transport_recovery": {
+    "original_recovery_write_acknowledged": true,
+    "first_normal_reboot_reply_timed_out": true,
+    "same_fastboot_board_reidentified_before_one_reboot_retry": true,
+    "additional_flash_after_timeout": false,
+    "full_original_partition_readback_completed": true
+  },
+  "restored_partition_sha256": {
+    "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c"
+  },
+  "user_observation": "OGEN visible, full stock home returned, USB reconnected.",
+  "limitations": [
+    "Only two file-data sectors were writable; no ext4 metadata, GPT, firmware or calibration sector was authorized to the native writer.",
+    "The ordinary trial workflow temporarily replaced recovery, then restored and fully read back its original bytes.",
+    "Reset persistence is established; physical power-loss tolerance is not tested.",
+    "The temporary file is not an OGEN system volume. Encrypted mount and permanent installation remain unimplemented on this board."
+  ]
+}

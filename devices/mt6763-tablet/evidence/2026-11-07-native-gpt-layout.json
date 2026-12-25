@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-gpt-layout-verified",
+  "diagnostic_sha256": "9e33489f09b49a7ff72c6364b2ccd733b73c1dbaff21cb56160c92640522210f",
+  "diagnostic_image_readback_verified": true,
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "storage_layout": {
+      "source": "fresh-native-session",
+      "method": "bounded-cmd17-dual-gpt",
+      "phase": 6,
+      "error": 0,
+      "complete": true,
+      "sectors_512": 61071360,
+      "protective_mbr_verified": true,
+      "primary_header_lba": 1,
+      "backup_header_lba": 61071359,
+      "primary_header_verified": true,
+      "backup_header_verified": true,
+      "usable_first": 34,
+      "usable_last": 61071326,
+      "primary_entries_lba": 2,
+      "backup_entries_lba": 61071327,
+      "entry_count": 128,
+      "entry_size": 128,
+      "used_partitions": 35,
+      "backup_used_partitions": 35,
+      "primary_table_crc32_hex": "ce949110",
+      "backup_table_crc32_hex": "ce949110",
+      "primary_table_sectors": 32,
+      "backup_table_sectors": 32,
+      "partition_ranges_disjoint": true,
+      "partition_guids_unique_nonzero": true,
+      "disk_guid_present": false,
+      "disk_identity_policy": "t40-observe-missing-guid",
+      "successful_reads": 67,
+      "configuration_restored_reads": 67,
+      "last_response_hex": "0900",
+      "last_interrupts_hex": "1100",
+      "last_fifo": 0,
+      "block_reads": true,
+      "flash_writes": false,
+      "native_block_available": false,
+      "reference_verified": true
+    }
+  },
+  "comparison_with_installed_os_reference": {
+    "selected_unit_binding_verified": true,
+    "mbr_and_both_header_sector_crc32_match": true,
+    "both_complete_table_crc32_match": true,
+    "partition_count_matches": true
+  },
+  "restored_partition_sha256": {
+    "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c"
+  },
+  "user_observation": "OGEN visible, full stock home returned, USB reconnected.",
+  "limitations": [
+    "Read-only diagnostic limited to the protective MBR and GPT metadata; no application files read.",
+    "Missing disk GUID observed under an explicit board diagnostic policy; portable verifier remains strict by default.",
+    "Capacity exposed by the card; not a full-media write/read test.",
+    "No native user-sector write, volume ownership, encrypted mount or permanent installation."
+  ]
+}

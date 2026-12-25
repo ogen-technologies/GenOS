@@ -1,0 +1,21 @@
+[package]
+name = "gen-project-runner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "gen-project-runner"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+gen-app-sdk = { path = "../../crates/app-sdk" }
+gen-abi = { path = "../../crates/abi" }
+
+[lints]
+workspace = true

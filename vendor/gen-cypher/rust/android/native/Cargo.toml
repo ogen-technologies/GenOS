@@ -1,0 +1,27 @@
+[package]
+name = "gen-cypher-android-v3"
+version = "5.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Hardened JNI bridge for Gen Cypher 3.0"
+license = "ISC"
+publish = false
+
+[lib]
+name = "gen_cypher_android_v3"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+gen-cypher = { path = "../..", default-features = false }
+getrandom = "=0.3.4"
+jni = { version = "=0.22.4", default-features = false }
+libc = "=0.2.189"
+zeroize = "=1.9.0"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

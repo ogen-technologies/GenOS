@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "native_execution_confirmed": false,
+  "ogen_installed": false,
+  "trial": {
+    "image_sha256": "1444b6a37a3141c56d39a5060f211fc414b5f77917fcef2edc58269653f8642d",
+    "kernel_bytes": 109297,
+    "observed_by_user": "Battery icon, 100 percent charging indicator, then black screen; no native marker observed.",
+    "retained_marker_collected": false,
+    "result": "No normal USB transport before timeout; physical Fastboot used for restoration."
+  },
+  "restoration": {
+    "verified_at_utc": "2026-11-06T22:57:21.622228+00:00",
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "next_image_prepared": {
+    "image_sha256": "33dad585843f61de693ce5ffc3f956d625dbb44269a3f5e863b0639daea750da",
+    "kernel_minimum_bytes": 524288,
+    "offline_lk_dtb_and_gzip_passed": true,
+    "physical_trial_performed": false
+  },
+  "scope": "Board-specific diagnostic and host packaging only. Common OS and QEMU BSP unchanged."
+}

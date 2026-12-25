@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "qemu-only-mmu-selftest",
+  "verified_at_utc": "2026-11-06T22:19:11.580725+00:00",
+  "elf_sha256": "e056dd9d1c7e857331a64f16e71436163646492bc0b2623490e1f3e05bbf2dd7",
+  "native_tablet_execution_confirmed": false,
+  "partition_writes": false,
+  "results": [
+    {
+      "entry_el": 1,
+      "table_pages": 13,
+      "table_bytes": 53248,
+      "fault_syndromes": [
+        "0x9600004f",
+        "0x96000007",
+        "0x8600000f"
+      ],
+      "passed": true
+    },
+    {
+      "entry_el": 2,
+      "table_pages": 13,
+      "table_bytes": 53248,
+      "fault_syndromes": [
+        "0x9600004f",
+        "0x96000007",
+        "0x8600000f"
+      ],
+      "passed": true
+    }
+  ]
+}

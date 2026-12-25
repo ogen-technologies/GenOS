@@ -1,0 +1,14 @@
+{
+  "name": "ogen-os-workspace",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=26.13.0 <27"
+  },
+  "scripts": {
+    "store:generate": "npm run generate --prefix server/store",
+    "store:build": "npm run build --prefix server/store",
+    "store:test": "npm run test --prefix server/store",
+    "store:start": "npm run start --prefix server/store"
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGEN Device Lab · Atelier</title><link rel="stylesheet" href="/style.css"><script src="/app.js" type="module"></script></head>
+<body><header><a class="brand" href="/"><span class="mark">O</span><span>OGEN <small>Device Lab</small></span></a>
+<span class="local"><i></i> Atelier local</span></header>
+<main><section class="intro"><div><p class="eyebrow">DÉTECTER · MESURER · CONFIGURER</p><h1>Chaque appareil.<br>Un profil mesuré.</h1>
+<p class="lead">Les parcours s’adaptent aux pilotes disponibles. Les mesures restent liées au matériel et à leur session.</p></div>
+<aside class="glass device"><span class="eyebrow">APPAREIL SÉLECTIONNÉ</span><h2 id="device-name">Lecture du laboratoire…</h2><p id="device-status">Aucune opération USB au chargement de cette page.</p>
+<button id="inventory" class="button secondary" disabled>Actualiser l’inventaire</button></aside></section>
+<section class="glass session" aria-labelledby="campaign-title"><div class="section-title"><h2 id="campaign-title">Dossier de portage</h2><span id="campaign-status" class="badge">À créer</span></div>
+<p id="campaign-summary">Chaque unité conserve ses collectes, ses essais et ses images.</p>
+<div class="actions"><button id="campaign-create" class="button secondary" disabled>Créer le dossier</button><button id="campaign-refresh" class="button secondary" disabled>Réanalyser les preuves</button><button id="campaign-prepare" class="button secondary" disabled>Préparer l’image</button><button id="campaign-reconcile" class="button secondary" disabled>Réconcilier la reprise</button></div>
+<p id="campaign-next" class="fine"></p>
+<details><summary>Couverture des 13 domaines matériels</summary><ul id="campaign-domains" class="dossier-list"></ul></details>
+<details><summary>Résultats des diagnostics et travail restant</summary><ul id="campaign-measurements" class="dossier-list"></ul></details>
+<details><summary>Images de cette carte et de cette unité</summary><p id="image-count"></p><ul id="image-library" class="dossier-list"></ul></details>
+</section>
+<section class="glass session" aria-labelledby="safety-title"><div class="section-title"><h2 id="safety-title">Qualification avant installation</h2><span id="safety-status" class="badge">À établir</span></div>
+<p>Inventaire → alimentation et secours → essai borné → restauration vérifiée → recharge native et reprise → installation permanente.</p>
+<p id="safety-summary">Sélectionnez une carte pour consulter ses prérequis. Aucun essai physique n’est autorisé par une simple compilation réussie.</p>
+<details><summary>Prérequis et preuves manquantes</summary><ul id="safety-requirements"></ul></details></section>
+<section class="glass workshop" aria-labelledby="touch-title"><div class="work-info"><p class="eyebrow">PARCOURS NATIF · TACTILE</p><h2 id="touch-title">Cinq points.<br>Des gestes précis.</h2>
+<p>Maintenez chaque cible sur la tablette, puis relâchez. Les deux derniers points vérifient la précision des trois premiers.</p>
+<ol class="steps"><li id="step-prepare">Préparation et contrôles de l’image</li><li id="step-measure">Acquisition guidée sur l’appareil</li><li id="step-validate">Validation indépendante et restauration</li><li id="step-profile">Profil lié au matériel</li></ol>
+<div class="actions"><button id="calibrate" class="button primary" disabled>Démarrer le calibrage</button><button id="verify" class="button secondary" disabled>Vérifier dans OGEN</button><button id="download" class="button secondary" disabled>Exporter le profil</button></div>
+<p class="fine" id="calibration-note">Le tactile reste isolé des applications jusqu’à validation des cinq points.</p></div>
+<div class="mire-wrap"><div class="mire" id="mire" aria-label="Positions des cinq cibles de calibration">
+<span class="target" data-index="0">1</span><span class="target" data-index="1">2</span><span class="target" data-index="2">3</span><span class="target" data-index="3">4</span><span class="target" data-index="4">5</span>
+<div class="mire-label"><span id="mire-number">5</span><small id="mire-caption">points de contrôle</small></div></div><p>La progression réelle s’affiche sur la tablette pendant la déconnexion USB.</p></div></section>
+<section id="notice" class="glass notice" role="status" aria-live="polite" hidden></section>
+<section><div class="section-title"><div><p class="eyebrow">CAPACITÉS DU LABORATOIRE</p><h2>Le bon outil, au bon moment.</h2></div><span id="tool-count" class="muted"></span></div>
+<div class="tools" id="tools"></div></section>
+<section class="glass session"><div class="section-title"><h2>Session et preuves</h2><span id="job-status" class="badge">Au repos</span></div>
+<div class="metrics"><div><span>Calibration</span><strong id="metric-calibration">À mesurer</strong></div><div><span>Précision de validation</span><strong id="metric-residual">—</strong></div><div><span>Entrée commune OGEN</span><strong id="metric-hal">À vérifier</strong></div><div><span>Restauration</span><strong id="metric-restore">—</strong></div></div>
+<details><summary>Journal de la session</summary><pre id="log">Aucun essai lancé depuis cet atelier.</pre></details></section>
+<div id="workflows" hidden></div>
+<footer>OGEN Device Lab · Accès local uniquement. Une calibration ne valide ni un pilote manquant, ni une installation de production.</footer></main></body></html>

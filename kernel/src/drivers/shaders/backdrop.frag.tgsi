@@ -1,0 +1,35 @@
+FRAG
+DCL IN[0], GENERIC[0], LINEAR
+DCL IN[4], GENERIC[4], LINEAR
+DCL IN[7], GENERIC[7], LINEAR
+DCL OUT[0], COLOR
+DCL SAMP[0]
+DCL SAMP[1]
+DCL SVIEW[0], 2D, FLOAT
+DCL SVIEW[1], 2D, FLOAT
+DCL TEMP[0..4]
+IMM[0] FLT32 { 0.0, 1.0, 255.0, 0.00392156862745098 }
+MAD TEMP[0].xy, IN[0].xyyy, IN[7].zwww, IN[7].xyyy
+SLT TEMP[4].x, IN[4].xxxx, IMM[0].zzzz
+IF TEMP[4].xxxx
+    TEX TEMP[1], TEMP[0], SAMP[0], 2D
+    MUL TEMP[1].xyz, TEMP[1], IMM[0].zzzz
+    ROUND TEMP[1].xyz, TEMP[1]
+    MUL TEMP[1].xyz, TEMP[1], IMM[0].wwww
+ENDIF
+IF IN[4].xxxx
+    TEX TEMP[2], TEMP[0], SAMP[1], 2D
+    IF TEMP[4].xxxx
+        MUL TEMP[3].x, IN[4].xxxx, IMM[0].wwww
+        LRP TEMP[1].xyz, TEMP[3].xxxx, TEMP[2], TEMP[1]
+    ELSE
+        MOV TEMP[1].xyz, TEMP[2]
+    ENDIF
+    MUL TEMP[1].xyz, TEMP[1], IMM[0].zzzz
+    ROUND TEMP[1].xyz, TEMP[1]
+    MUL TEMP[1].xyz, TEMP[1], IMM[0].wwww
+ENDIF
+MAD TEMP[3].x, -IN[4].yyyy, IMM[0].wwww, IMM[0].yyyy
+MUL OUT[0].xyz, TEMP[1], TEMP[3].xxxx
+MOV OUT[0].w, IMM[0].yyyy
+END

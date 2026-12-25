@@ -1,0 +1,29 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:9.3.2' }
+}
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.ogentechnologies.gencypher.pqsmoke'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'com.ogentechnologies.gencypher.pqsmoke'
+        minSdk 24
+        targetSdk 37
+        versionCode 3
+        versionName '5.0.0'
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            debuggable false // Exercise real R8 optimization/obfuscation. Read the result via logcat/UI.
+            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
+dependencies {
+    implementation files(providers.gradleProperty('genCypherAar').get())
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+}

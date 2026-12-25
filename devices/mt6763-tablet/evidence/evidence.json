@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "collected_at_utc": "2026-11-02T19:49:29.974479+00:00",
+  "collection": "read-only USB, no root, no device writes; serial and private contents excluded",
+  "untrusted_properties": {
+    "ro.product.manufacturer": "unknown",
+    "ro.product.brand": "google",
+    "ro.product.model": "Phh-Treble vanilla",
+    "ro.product.device": "phhgsi_arm64_ab",
+    "ro.product.board": "k63v2_64_bsp",
+    "ro.board.platform": "mt6763",
+    "ro.hardware": "mt6763",
+    "ro.soc.manufacturer": "",
+    "ro.soc.model": "",
+    "ro.product.cpu.abilist": "arm64-v8a,armeabi-v7a,armeabi",
+    "ro.product.vendor.manufacturer": "CRELANDER",
+    "ro.product.vendor.brand": "CRELANDER",
+    "ro.product.vendor.model": "T40_EU",
+    "ro.product.vendor.device": "k63v2_64_bsp",
+    "ro.vendor.mediatek.platform": "MT6763",
+    "ro.vendor.build.fingerprint": "Elephone/U2/U2:9/PPR1.180610.011/1553232203:user/release-keys",
+    "ro.boot.hardware": "mt6763",
+    "ro.boot.bootloader": "",
+    "ro.boot.flash.locked": "0",
+    "ro.boot.vbmeta.device_state": "",
+    "ro.boot.verifiedbootstate": "orange",
+    "ro.boot.slot_suffix": "",
+    "ro.boot.dynamic_partitions": ""
+  },
+  "probes": {
+    "architecture": {
+      "returncode": 0,
+      "stdout": "aarch64\n",
+      "stderr": ""
+    },
+    "kernel_version": {
+      "returncode": 0,
+      "stdout": "4.4.146\n",
+      "stderr": ""
+    },
+    "cpu_present": {
+      "returncode": 0,
+      "stdout": "0-7\n",
+      "stderr": ""
+    },
+    "cpuinfo": {
+      "returncode": 0,
+      "stdout": "processor\t: 0\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 1\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 2\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 3\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 4\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 5\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 6\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\nprocessor\t: 7\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n",
+      "stderr": ""
+    },
+    "memtotal": {
+      "returncode": 0,
+      "stdout": "MemTotal:       12582912 kB\n",
+      "stderr": ""
+    },
+    "memory_zones": {
+      "returncode": 0,
+      "stdout": "Node 0, zone      DMA\n        spanned  524288\n        present  513904\n        managed  473657\n  start_pfn:         262144\nNode 0, zone   Normal\n        spanned  262144\n        present  262144\n        managed  261120\n  start_pfn:         786432\n",
+      "stderr": ""
+    },
+    "page_size": {
+      "returncode": 0,
+      "stdout": "4096\n",
+      "stderr": ""
+    },
+    "display_size": {
+      "returncode": 0,
+      "stdout": "Physical size: 800x1280\n",
+      "stderr": ""
+    },
+    "display_density": {
+      "returncode": 0,
+      "stdout": "Physical density: 213\n",
+      "stderr": ""
+    },
+    "fb_name": {
+      "returncode": 0,
+      "stdout": "mtkfb\n",
+      "stderr": ""
+    },
+    "fb_modes": {
+      "returncode": 0,
+      "stdout": "U:800x1280p-0\n",
+      "stderr": ""
+    },
+    "fb_virtual_size": {
+      "returncode": 0,
+      "stdout": "800,3840\n",
+      "stderr": ""
+    },
+    "fb_bits_per_pixel": {
+      "returncode": 0,
+      "stdout": "32\n",
+      "stderr": ""
+    },
+    "fb_stride": {
+      "returncode": 0,
+      "stdout": "3200\n",
+      "stderr": ""
+    },
+    "gpu_renderer": {
+      "returncode": 0,
+      "stdout": "EGL implementation : 1.4 Android META-EGL\nGLES: ARM, Mali-G71, OpenGL ES 3.2 v1.r14p0-01rel0.12b964f4bebed234c30da41e1f38a3e7\n",
+      "stderr": ""
+    },
+    "touch_capabilities": {
+      "returncode": 0,
+      "stdout": "add device 1: /dev/input/event2\n  name:     \"mtk-tpd\"\n  events:\n    KEY (0001): KEY_MENU              KEY_BACK              KEY_HOMEPAGE          BTN_TOUCH            \n    ABS (0003): ABS_X                 : value 0, min 0, max 800, fuzz 0, flat 0, resolution 800\n                ABS_Y                 : value 0, min 0, max 1280, fuzz 0, flat 0, resolution 1280\n                ABS_PRESSURE          : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0\n                ABS_MT_TOUCH_MAJOR    : value 0, min 0, max 100, fuzz 0, flat 0, resolution 0\n                ABS_MT_TOUCH_MINOR    : value 0, min 0, max 100, fuzz 0, flat 0, resolution 0\n                ABS_MT_POSITION_X     : value 0, min 0, max 800, fuzz 0, flat 0, resolution 0\n                ABS_MT_POSITION_Y     : value 0, min 0, max 1280, fuzz 0, flat 0, resolution 0\n                ABS_MT_TRACKING_ID    : value 0, min 0, max 10, fuzz 0, flat 0, resolution 0\n  input props:\n    INPUT_PROP_DIRECT\n",
+      "stderr": ""
+    },
+    "touch_binding": {
+      "returncode": 0,
+      "stdout": "/sys/bus/i2c/devices/0-0038\ncap_touch_ft\ndriver=(unbound or inaccessible)\n/sys/bus/i2c/devices/0-0040\ncap_touch_gsl\n../../../../../bus/i2c/drivers/mtk-tpd\n/sys/bus/i2c/devices/0-0041\ncap_touch_ili\ndriver=(unbound or inaccessible)\n",
+      "stderr": ""
+    },
+    "mmc_sectors": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "cat: /sys/block/mmcblk0/size: Permission denied\n"
+    },
+    "mmc_sector_size": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "cat: /sys/block/mmcblk0/queue/logical_block_size: Permission denied\n"
+    },
+    "partition_names": {
+      "returncode": 0,
+      "stdout": "boot\nboot_para\ncache\ndtbo\nexpdb\nflashinfo\nfrp\ngz1\ngz2\nlcm_info\nlk\nlk2\nlogo\nmd1dsp\nmd1img\nmetadata\nmmcblk0\nmmcblk0boot0\nmmcblk0boot1\nmmcblk0rpmb\nnvcfg\nnvdata\nnvram\npara\nproduct_info\nproinfo\nprotect1\nprotect2\nrecovery\nsec1\nseccfg\nspmfw\nsspm_1\nsspm_2\nsystem\ntee1\ntee2\nuserdata\nvendor\n",
+      "stderr": ""
+    }
+  },
+  "device_tree_hex": {
+    "/#address-cells": "00000002",
+    "/#size-cells": "00000002",
+    "/compatible": "6d6564696174656b2c6d743637363300",
+    "/model": "4d5436373633562f435400",
+    "/memory/device_type": "6d656d6f727900",
+    "/memory/reg": "000000004000000000000000c0000000",
+    "/cpus/#address-cells": "00000001",
+    "/cpus/#size-cells": "00000000",
+    "/interrupt-controller@40001000/#address-cells": "00000002",
+    "/interrupt-controller@40001000/#size-cells": "00000002",
+    "/interrupt-controller@40001000/compatible": "61726d2c6769632d763300",
+    "/interrupt-controller@40001000/reg": "000000000c0000000000000000040000000000000c1000000000000000200000000000000c5306200000000000001000000000000c5306900000000000001000",
+    "/interrupt-controller@40001000/interrupts": "000000010000000900000004",
+    "/apuart0@11002000/compatible": "6d6564696174656b2c6d74363733352d7561727400",
+    "/apuart0@11002000/status": "6f6b617900",
+    "/apuart0@11002000/reg": "000000001100200000000000000010000000000011000600000000000000008000000000110006800000000000000080",
+    "/apuart0@11002000/interrupts": "000000000000005b00000008000000000000006c00000008000000000000006d00000008",
+    "/apuart0@11002000/clock-frequency": "018cba80",
+    "/timer/compatible": "61726d2c61726d76382d74696d657200",
+    "/timer/interrupts": "000000010000000d00000008000000010000000e00000008000000010000000b00000008000000010000000a00000008",
+    "/timer/clock-frequency": "00c65d40",
+    "/psci/compatible": "61726d2c707363692d302e3200",
+    "/psci/method": "736d6300",
+    "/touch/compatible": "6d6564696174656b2c6d74363736332d746f75636800",
+    "/touch/status": "6f6b617900",
+    "/touch/interrupts": "0000000100000002",
+    "/touch/tpd-resolution": "0000043800000780",
+    "/lcm/compatible": "6d6564696174656b2c6c636d00",
+    "/reserved-memory/#address-cells": "00000002",
+    "/reserved-memory/#size-cells": "00000002",
+    "/reserved-memory/ranges": "",
+    "/reserved-memory/atf-reserved-memory@44610000/compatible": "6d6564696174656b2c6d74363739392d6174662d72657365727665642d6d656d6f727900",
+    "/reserved-memory/atf-reserved-memory@44610000/reg": "00000000546000000000000000040000",
+    "/reserved-memory/atf-reserved-memory@44610000/no-map": "",
+    "/reserved-memory/consys-reserve-memory/#address-cells": "00000002",
+    "/reserved-memory/consys-reserve-memory/#size-cells": "00000002",
+    "/reserved-memory/consys-reserve-memory/compatible": "6d6564696174656b2c636f6e7379732d726573657276652d6d656d6f727900",
+    "/reserved-memory/consys-reserve-memory/size": "0000000000200000",
+    "/reserved-memory/consys-reserve-memory/alignment": "0000000000200000",
+    "/reserved-memory/consys-reserve-memory/alloc-ranges": "00000000400000000000000080000000",
+    "/reserved-memory/consys-reserve-memory/no-map": "",
+    "/reserved-memory/mblock-1-log_store/compatible": "6d6564696174656b2c6c6f675f73746f726500",
+    "/reserved-memory/mblock-1-log_store/reg": "000000007ffc00000000000000040000",
+    "/reserved-memory/mblock-2-atf-log-reserved/compatible": "6d6564696174656b2c6174662d6c6f672d726573657276656400",
+    "/reserved-memory/mblock-2-atf-log-reserved/reg": "00000000bffc00000000000000040000",
+    "/reserved-memory/mblock-2-atf-log-reserved/no-map": "",
+    "/reserved-memory/mblock-3-SSPM-reserved/compatible": "6d6564696174656b2c5353504d2d726573657276656400",
+    "/reserved-memory/mblock-3-SSPM-reserved/reg": "000000007ff0000000000000000c0000",
+    "/reserved-memory/mblock-3-SSPM-reserved/no-map": "",
+    "/reserved-memory/mblock-4-SPM-reserved/compatible": "6d6564696174656b2c53504d2d726573657276656400",
+    "/reserved-memory/mblock-4-SPM-reserved/reg": "000000007fef00000000000000010000",
+    "/reserved-memory/mblock-4-SPM-reserved/no-map": "",
+    "/reserved-memory/mblock-5-framebuffer/compatible": "6d6564696174656b2c6672616d6562756666657200",
+    "/reserved-memory/mblock-5-framebuffer/reg": "000000007f1400000000000000db0000",
+    "/reserved-memory/mblock-5-framebuffer/no-map": "",
+    "/reserved-memory/mblock-6-SPM-reserved/compatible": "6d6564696174656b2c53504d2d726573657276656400",
+    "/reserved-memory/mblock-6-SPM-reserved/reg": "0000000077ff00000000000000010000",
+    "/reserved-memory/mblock-6-SPM-reserved/no-map": "",
+    "/reserved-memory/mblock-7-ccci/compatible": "6d6564696174656b2c6363636900",
+    "/reserved-memory/mblock-7-ccci/reg": "00000000800000000000000000100000",
+    "/reserved-memory/mblock-7-ccci/no-map": "",
+    "/reserved-memory/mblock-8-ccci/compatible": "6d6564696174656b2c6363636900",
+    "/reserved-memory/mblock-8-ccci/reg": "00000000ae0000000000000010000000",
+    "/reserved-memory/mblock-9-ccci/compatible": "6d6564696174656b2c6363636900",
+    "/reserved-memory/mblock-9-ccci/reg": "000000007c0000000000000001600000",
+    "/reserved-memory/mblock-9-ccci/no-map": "",
+    "/reserved-memory/minirdump-reserved-memory@544f0000/compatible": "6d6564696174656b2c6d696e697264756d7000",
+    "/reserved-memory/minirdump-reserved-memory@544f0000/reg": "00000000544f00000000000000010000",
+    "/reserved-memory/pstore-reserved-memory@54410000/compatible": "6d6564696174656b2c7073746f726500",
+    "/reserved-memory/pstore-reserved-memory@54410000/reg": "000000005441000000000000000e0000",
+    "/reserved-memory/ram_console-reserved-memory@54400000/compatible": "72616d5f636f6e736f6c652d726573657276652d6d656d6f727900",
+    "/reserved-memory/ram_console-reserved-memory@54400000/reg": "00000000544000000000000000010000",
+    "/reserved-memory/reserve-memory-dram_r0_dummy_read/compatible": "726573657276652d6d656d6f72792d6472616d5f72305f64756d6d795f7265616400",
+    "/reserved-memory/reserve-memory-dram_r0_dummy_read/size": "0000000000001000",
+    "/reserved-memory/reserve-memory-dram_r0_dummy_read/alignment": "0000000000001000",
+    "/reserved-memory/reserve-memory-dram_r0_dummy_read/alloc-ranges": "000000005e90000000000000196f0000",
+    "/reserved-memory/reserve-memory-dram_r1_dummy_read/compatible": "726573657276652d6d656d6f72792d6472616d5f72315f64756d6d795f7265616400",
+    "/reserved-memory/reserve-memory-dram_r1_dummy_read/size": "0000000000001000",
+    "/reserved-memory/reserve-memory-dram_r1_dummy_read/alignment": "0000000000001000",
+    "/reserved-memory/reserve-memory-dram_r1_dummy_read/alloc-ranges": "00000000c00000000000000040000000",
+    "/reserved-memory/reserve-memory-sspm_share/compatible": "6d6564696174656b2c726573657276652d6d656d6f72792d7373706d5f736861726500",
+    "/reserved-memory/reserve-memory-sspm_share/status": "6f6b6179",
+    "/reserved-memory/reserve-memory-sspm_share/size": "0000000000080000",
+    "/reserved-memory/reserve-memory-sspm_share/alignment": "0000000000010000",
+    "/reserved-memory/reserve-memory-sspm_share/alloc-ranges": "00000000400000000000000060000000",
+    "/reserved-memory/reserve-memory-sspm_share/no-map": "",
+    "/reserved-memory/zmc-default/compatible": "6d6564696174656b2c7a6f6e655f6d6f7661626c655f636d6100",
+    "/reserved-memory/zmc-default/status": "64697361626c656400",
+    "/reserved-memory/zmc-default/size": "00000000ffc00000",
+    "/reserved-memory/zmc-default/alignment": "0000000010000000",
+    "/reserved-memory/zmc-default/alloc-ranges": "00000000c00000000000000100000000",
+    "/reserved-memory/zone-movable-cma-memory/compatible": "6d6564696174656b2c7a6f6e655f6d6f7661626c655f636d6100",
+    "/reserved-memory/zone-movable-cma-memory/size": "000000003fc00000",
+    "/reserved-memory/zone-movable-cma-memory/alignment": "0000000010000000",
+    "/reserved-memory/zone-movable-cma-memory/alloc-ranges": "00000000c00000000000000100000000",
+    "/cpus/cpu@000/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@000/device_type": "63707500",
+    "/cpus/cpu@000/reg": "00000000",
+    "/cpus/cpu@000/clock-frequency": "61a1e580",
+    "/cpus/cpu@001/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@001/device_type": "63707500",
+    "/cpus/cpu@001/reg": "00000001",
+    "/cpus/cpu@001/clock-frequency": "61a1e580",
+    "/cpus/cpu@002/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@002/device_type": "63707500",
+    "/cpus/cpu@002/reg": "00000002",
+    "/cpus/cpu@002/clock-frequency": "61a1e580",
+    "/cpus/cpu@003/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@003/device_type": "63707500",
+    "/cpus/cpu@003/reg": "00000003",
+    "/cpus/cpu@003/clock-frequency": "61a1e580",
+    "/cpus/cpu@100/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@100/device_type": "63707500",
+    "/cpus/cpu@100/reg": "00000100",
+    "/cpus/cpu@100/clock-frequency": "8b799100",
+    "/cpus/cpu@101/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@101/device_type": "63707500",
+    "/cpus/cpu@101/reg": "00000101",
+    "/cpus/cpu@101/clock-frequency": "8b799100",
+    "/cpus/cpu@102/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@102/device_type": "63707500",
+    "/cpus/cpu@102/reg": "00000102",
+    "/cpus/cpu@102/clock-frequency": "8b799100",
+    "/cpus/cpu@103/compatible": "61726d2c636f727465782d61353300",
+    "/cpus/cpu@103/device_type": "63707500",
+    "/cpus/cpu@103/reg": "00000103",
+    "/cpus/cpu@103/clock-frequency": "8b799100",
+    "/chosen/atag,videolfb-fb_base_h": "00000000",
+    "/chosen/atag,videolfb-fb_base_l": "5e605000",
+    "/chosen/atag,videolfb-vramSize": "017bb000",
+    "/chosen/atag,videolfb-lcmname": "6e743335363935425f6668645f6473695f636d645f61756f5f7274353038315f64727600"
+  },
+  "assessment": {
+    "derived_observations": {
+      "memory_ranges": [
+        {
+          "start": 1073741824,
+          "size": 3221225472,
+          "end_exclusive": 4294967296
+        }
+      ],
+      "dt_memory_bytes": 3221225472,
+      "interrupt_controller_ranges": [
+        {
+          "start": 201326592,
+          "size": 262144,
+          "end_exclusive": 201588736
+        },
+        {
+          "start": 202375168,
+          "size": 2097152,
+          "end_exclusive": 204472320
+        },
+        {
+          "start": 206767648,
+          "size": 4096,
+          "end_exclusive": 206771744
+        },
+        {
+          "start": 206767760,
+          "size": 4096,
+          "end_exclusive": 206771856
+        }
+      ],
+      "uart_ranges": [
+        {
+          "start": 285220864,
+          "size": 4096,
+          "end_exclusive": 285224960
+        },
+        {
+          "start": 285214208,
+          "size": 128,
+          "end_exclusive": 285214336
+        },
+        {
+          "start": 285214336,
+          "size": 128,
+          "end_exclusive": 285214464
+        }
+      ],
+      "static_reserved_ranges": [
+        {
+          "node": "/reserved-memory/atf-reserved-memory@44610000",
+          "start": 1415577600,
+          "size": 262144,
+          "end_exclusive": 1415839744
+        },
+        {
+          "node": "/reserved-memory/mblock-1-log_store",
+          "start": 2147221504,
+          "size": 262144,
+          "end_exclusive": 2147483648
+        },
+        {
+          "node": "/reserved-memory/mblock-2-atf-log-reserved",
+          "start": 3220963328,
+          "size": 262144,
+          "end_exclusive": 3221225472
+        },
+        {
+          "node": "/reserved-memory/mblock-3-SSPM-reserved",
+          "start": 2146435072,
+          "size": 786432,
+          "end_exclusive": 2147221504
+        },
+        {
+          "node": "/reserved-memory/mblock-4-SPM-reserved",
+          "start": 2146369536,
+          "size": 65536,
+          "end_exclusive": 2146435072
+        },
+        {
+          "node": "/reserved-memory/mblock-5-framebuffer",
+          "start": 2132017152,
+          "size": 14352384,
+          "end_exclusive": 2146369536
+        },
+        {
+          "node": "/reserved-memory/mblock-6-SPM-reserved",
+          "start": 2013200384,
+          "size": 65536,
+          "end_exclusive": 2013265920
+        },
+        {
+          "node": "/reserved-memory/mblock-7-ccci",
+          "start": 2147483648,
+          "size": 1048576,
+          "end_exclusive": 2148532224
+        },
+        {
+          "node": "/reserved-memory/mblock-8-ccci",
+          "start": 2919235584,
+          "size": 268435456,
+          "end_exclusive": 3187671040
+        },
+        {
+          "node": "/reserved-memory/mblock-9-ccci",
+          "start": 2080374784,
+          "size": 23068672,
+          "end_exclusive": 2103443456
+        },
+        {
+          "node": "/reserved-memory/minirdump-reserved-memory@544f0000",
+          "start": 1414463488,
+          "size": 65536,
+          "end_exclusive": 1414529024
+        },
+        {
+          "node": "/reserved-memory/pstore-reserved-memory@54410000",
+          "start": 1413545984,
+          "size": 917504,
+          "end_exclusive": 1414463488
+        },
+        {
+          "node": "/reserved-memory/ram_console-reserved-memory@54400000",
+          "start": 1413480448,
+          "size": 65536,
+          "end_exclusive": 1413545984
+        }
+      ],
+      "unresolved_dynamic_reservations": [
+        "/reserved-memory/consys-reserve-memory",
+        "/reserved-memory/reserve-memory-dram_r0_dummy_read",
+        "/reserved-memory/reserve-memory-dram_r1_dummy_read",
+        "/reserved-memory/reserve-memory-sspm_share",
+        "/reserved-memory/zone-movable-cma-memory"
+      ],
+      "reported_memtotal_bytes": 12884901888,
+      "zone_present_bytes": 3178692608,
+      "zone_managed_bytes": 3009646592,
+      "zone_spanned_bytes": 3221225472,
+      "cpu_count_from_kernel": 8,
+      "cpu_parts_from_kernel": [
+        "0xd03"
+      ],
+      "display_runtime_pixels": [
+        800,
+        1280
+      ],
+      "dt_touch_resolution": [
+        1080,
+        1920
+      ],
+      "touch_runtime_x_range": [
+        0,
+        800
+      ],
+      "touch_runtime_y_range": [
+        0,
+        1280
+      ],
+      "reported_mmc_bytes": null
+    },
+    "inconsistencies_and_gaps": [
+      {
+        "code": "node_name_address_mismatch",
+        "detail": "interrupt-controller@40001000: use decoded reg, never the address in the node name"
+      },
+      {
+        "code": "dynamic_reservations_unresolved",
+        "detail": "Allocated addresses are not known; no safe physical load address is inferred"
+      },
+      {
+        "code": "inflated_memtotal",
+        "detail": "MemTotal exceeds the complete addressable RAM range described by the device tree"
+      },
+      {
+        "code": "memtotal_vs_managed_pages",
+        "detail": "MemTotal differs from zone managed pages; neither is a direct hardware measurement"
+      },
+      {
+        "code": "dt_touch_vs_runtime",
+        "detail": "Device-tree touch resolution differs from current display mode"
+      },
+      {
+        "code": "vendor_framebuffer_handoff_unverified",
+        "detail": "Framebuffer handoff needs a validated layout and comparison with runtime allocation"
+      },
+      {
+        "code": "storage_capacity_unverified",
+        "detail": "Controller capacity is not readable through this unprivileged session"
+      }
+    ],
+    "hardware_authenticated": false,
+    "bootable_profile": false,
+    "reason": "All observations are mediated by the installed kernel. Boot ABI, reserved allocations and recovery remain unverified."
+  }
+}

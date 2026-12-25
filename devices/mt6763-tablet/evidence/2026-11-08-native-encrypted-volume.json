@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-encrypted-file-volume-verified",
+  "diagnostic_sha256": "9a1de97b488828737585dfb9b722f6bea16c910240fc1d1a5864f92dcd789ffe",
+  "fresh_native_session": true,
+  "diagnostic_image_readback_verified": true,
+  "restoration_verified": true,
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "volume_bytes": 1048576,
+    "guard_bytes_each": 4096,
+    "scope": "single-immutable-disposable-file-extent",
+    "native_volume_phase": 4,
+    "native_volume_error": 0,
+    "successful_reads": 513,
+    "successful_writes": 259,
+    "durability_barriers": 5,
+    "committed_encrypted_generations": 2,
+    "native_remount_authenticated": true,
+    "object_and_revision_aad_rejections_verified": true,
+    "crypto_release": "7.0.0",
+    "crypto_suite": 777,
+    "argon2id_memory_kib": 32768,
+    "argon2id_passes": 3,
+    "elapsed_ticks": 19827298,
+    "counter_hz": 13000000,
+    "elapsed_seconds": 1.5251767692307692,
+    "physical_power_loss_tested": false,
+    "system_volume_owned": false
+  },
+  "post_reset_verification": {
+    "encrypted_store_verified": true,
+    "crypto_release": "7.0.0",
+    "crypto_suite": 777,
+    "aad_binding_verified": true,
+    "guard_bytes_verified": true,
+    "readback_sha256": "5cbc89a18b2ae7234d94ceb9d8d78a1b8c373643dafbd0f3f0096714a8f46f9c",
+    "extent_unchanged": true,
+    "file_matches_raw": true
+  },
+  "fixture_removed": true,
+  "restored_partition_sha256": {
+    "boot": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c"
+  },
+  "user_observation": "OGEN visible, full stock home returned; USB replugged and native results collected.",
+  "limitations": [
+    "This qualifies the real native block/encrypted-object-store chain in a disposable file, not a permanently owned system volume.",
+    "Physical power-loss tolerance is not tested.",
+    "Autonomous permanent boot, native USB and system-volume provisioning are not yet installed."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "auditCanonicalUtf8": "{\"actor\":\"0000000000000000000000000000000000000000000000000000000000000003\",\"at\":1794760000,\"binding\":\"0000000000000000000000000000000000000000000000000000000000000005\",\"event\":\"key.created\",\"keyId\":\"0000000000000000000000000000000000000000000000000000000000000001\",\"operationId\":\"0000000000000000000000000000000000000000000000000000000000000004\",\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"revision\":1,\"sequence\":1}",
+  "auditHash": "294959a14c04840f0341e8d6bee9c2451f08eb8a3be06aa9c25e729003b9a2ae",
+  "listResponse": {
+    "code": 200,
+    "data": {
+      "revision": 1,
+      "auditHead": "294959a14c04840f0341e8d6bee9c2451f08eb8a3be06aa9c25e729003b9a2ae",
+      "items": [
+        {
+          "keyId": "0000000000000000000000000000000000000000000000000000000000000001",
+          "label": "Signature personnelle",
+          "algorithm": "ML-DSA-65",
+          "purposes": [
+            "sign"
+          ],
+          "fingerprint": "0000000000000000000000000000000000000000000000000000000000000006",
+          "origin": "generated",
+          "notBefore": 0,
+          "expiresAt": 0,
+          "exportable": true,
+          "version": 1,
+          "status": "active",
+          "createdAt": 1794760000,
+          "updatedAt": 1794760000,
+          "recipients": [
+            {
+              "deviceId": "0000000000000000000000000000000000000000000000000000000000000003"
+            }
+          ]
+        }
+      ],
+      "next": null
+    }
+  },
+  "auditResponse": {
+    "code": 200,
+    "data": {
+      "items": [
+        {
+          "sequence": 1,
+          "event": "key.created",
+          "operationId": "0000000000000000000000000000000000000000000000000000000000000004",
+          "actor": "0000000000000000000000000000000000000000000000000000000000000003",
+          "at": 1794760000,
+          "revision": 1,
+          "binding": "0000000000000000000000000000000000000000000000000000000000000005",
+          "keyId": "0000000000000000000000000000000000000000000000000000000000000001",
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "294959a14c04840f0341e8d6bee9c2451f08eb8a3be06aa9c25e729003b9a2ae"
+        }
+      ],
+      "next": null
+    }
+  },
+  "createdResponse": {
+    "code": 200,
+    "data": {
+      "key": {
+        "keyId": "0000000000000000000000000000000000000000000000000000000000000001",
+        "label": "Signature personnelle",
+        "algorithm": "ML-DSA-65",
+        "purposes": [
+          "sign"
+        ],
+        "fingerprint": "0000000000000000000000000000000000000000000000000000000000000006",
+        "origin": "generated",
+        "notBefore": 0,
+        "expiresAt": 0,
+        "exportable": true,
+        "version": 1,
+        "status": "active",
+        "createdAt": 1794760000,
+        "updatedAt": 1794760000,
+        "recipients": [
+          {
+            "deviceId": "0000000000000000000000000000000000000000000000000000000000000003"
+          }
+        ]
+      },
+      "revision": 1,
+      "auditSequence": 1,
+      "auditHead": "294959a14c04840f0341e8d6bee9c2451f08eb8a3be06aa9c25e729003b9a2ae"
+    }
+  },
+  "errorResponse": {
+    "code": 409,
+    "errors": [
+      {
+        "code": 409,
+        "errorCode": "cloud_revision_changed"
+      }
+    ]
+  }
+}

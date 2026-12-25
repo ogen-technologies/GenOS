@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "adapter": "fastboot-temporary",
+  "bootloader_version": "k63v2_64_bsp-12d4dc0-20251226153316-20251226160911",
+  "boot_partition_bytes": 33554432,
+  "stock_boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+  "board_dtb_sha256": "28209c36b1f2c5257bc1e22efc319584b712ae9f9303727d2d35e498c41ccd4b",
+  "probe_load_address": 1074266112,
+  "maximum_memory_bytes": 1572864,
+  "maximum_transfer_bytes": 134217728,
+  "minimum_kernel_bytes": 524288,
+  "trace_reset_seconds": 12,
+  "firmware_command_line": "bootopt=64S3,32N2,64N2",
+  "persistent_writes": false,
+  "ram_trace_parameters": {
+    "mem_address": 1413545984,
+    "mem_size": 917504,
+    "record_size": 4096,
+    "console_size": 262144,
+    "ftrace_size": 4096,
+    "pmsg_size": 65536,
+    "ecc": 0,
+    "mem_type": 0
+  },
+  "recovery_trial": {
+    "partition_bytes": 33554432,
+    "stock_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "dtbo_sha256": "0a89737f702ed4cc4be732942f402e2b0c01c25fdbe8643a2584573a7a5a3da1",
+    "reboot_command": ["oem", "reboot-recovery"]
+  }
+}

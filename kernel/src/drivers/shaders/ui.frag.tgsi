@@ -1,0 +1,119 @@
+FRAG
+DCL IN[0], GENERIC[0], LINEAR
+DCL IN[1], GENERIC[1], LINEAR
+DCL IN[2], GENERIC[2], LINEAR
+DCL IN[3], GENERIC[3], LINEAR
+DCL IN[4], GENERIC[4], LINEAR
+DCL IN[5], GENERIC[5], LINEAR
+DCL IN[6], GENERIC[6], LINEAR
+DCL IN[7], GENERIC[7], LINEAR
+DCL OUT[0], COLOR
+DCL SAMP[0]
+DCL SVIEW[0], 2D, FLOAT
+DCL CONST[0]
+DCL TEMP[0..12]
+IMM[0] FLT32 { 0.0, 0.5, 1.0, 0.000000000001 }
+IMM[1] FLT32 { 1.5, 2.5, 3.5, 4.5 }
+IMM[2] FLT32 { 5.5, 8.5, 256.0, 0.0 }
+MUL TEMP[0].xy, IN[0].xyyy, IN[1].zwww
+ADD TEMP[1].xy, TEMP[0].xyyy, IN[1].xyyy
+SUB TEMP[2].xy, TEMP[1].xyyy, IN[6].xyyy
+SUB TEMP[2].zw, IN[6].zzzw, TEMP[1].xxxy
+KILL_IF TEMP[2]
+LRP TEMP[8], IN[0].yyyy, IN[3], IN[2]
+MUL TEMP[2].xy, IN[1].zwww, IMM[0].yyyy
+MIN TEMP[3].x, TEMP[2].xxxx, TEMP[2].yyyy
+MAX TEMP[3].x, IN[4].xxxx, IMM[0].xxxx
+MIN TEMP[3].x, TEMP[3].xxxx, TEMP[2].xxxx
+MIN TEMP[3].x, TEMP[3].xxxx, TEMP[2].yyyy
+SUB TEMP[4].xy, TEMP[0].xyyy, TEMP[2].xyyy
+ABS TEMP[4].xy, TEMP[4].xyyy
+SUB TEMP[4].xy, TEMP[4].xyyy, TEMP[2].xyyy
+ADD TEMP[4].xy, TEMP[4].xyyy, TEMP[3].xxxx
+MAX TEMP[5].xy, TEMP[4].xyyy, IMM[0].xxxx
+DP2 TEMP[5].x, TEMP[5].xyyy, TEMP[5].xyyy
+MAX TEMP[5].x, TEMP[5].xxxx, IMM[0].wwww
+RSQ TEMP[5].x, TEMP[5].xxxx
+RCP TEMP[5].x, TEMP[5].xxxx
+MAX TEMP[4].x, TEMP[4].xxxx, TEMP[4].yyyy
+MIN TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx
+ADD TEMP[5].x, TEMP[5].xxxx, TEMP[4].xxxx
+SUB TEMP[5].x, TEMP[5].xxxx, TEMP[3].xxxx
+SLT TEMP[9].x, IN[5].zzzz, IMM[1].xxxx
+IF TEMP[9].xxxx
+    SGE TEMP[9].x, IN[5].zzzz, IMM[0].yyyy
+    IF TEMP[9].xxxx
+        SUB TEMP[4].xy, TEMP[1].xyyy, IN[4].xyyy
+        DP2 TEMP[5].x, TEMP[4].xyyy, TEMP[4].xyyy
+        MAX TEMP[5].x, TEMP[5].xxxx, IMM[0].wwww
+        RSQ TEMP[5].x, TEMP[5].xxxx
+        RCP TEMP[5].x, TEMP[5].xxxx
+        SUB TEMP[5].x, TEMP[5].xxxx, IN[4].zzzz
+        ABS TEMP[5].x, TEMP[5].xxxx
+        MAD TEMP[5].x, -IN[4].wwww, IMM[0].yyyy, TEMP[5].xxxx
+    ENDIF
+ELSE
+    SLT TEMP[9].x, IN[5].zzzz, IMM[1].yyyy
+    IF TEMP[9].xxxx
+        SUB TEMP[3].xy, TEMP[1].xyyy, IN[4].xyyy
+        SUB TEMP[4].xy, IN[4].zwww, IN[4].xyyy
+        DP2 TEMP[5].x, TEMP[4].xyyy, TEMP[4].xyyy
+        MAX TEMP[5].x, TEMP[5].xxxx, IMM[0].wwww
+        RCP TEMP[5].x, TEMP[5].xxxx
+        DP2 TEMP[6].x, TEMP[3].xyyy, TEMP[4].xyyy
+        MUL_SAT TEMP[6].x, TEMP[6].xxxx, TEMP[5].xxxx
+        MAD TEMP[4].xy, -TEMP[4].xyyy, TEMP[6].xxxx, TEMP[3].xyyy
+        DP2 TEMP[5].x, TEMP[4].xyyy, TEMP[4].xyyy
+        MAX TEMP[5].x, TEMP[5].xxxx, IMM[0].wwww
+        RSQ TEMP[5].x, TEMP[5].xxxx
+        RCP TEMP[5].x, TEMP[5].xxxx
+        MAD TEMP[5].x, -IN[5].xxxx, IMM[0].yyyy, TEMP[5].xxxx
+    ENDIF
+ENDIF
+MAD_SAT TEMP[7].x, -TEMP[5].xxxx, CONST[0].xxxx, IMM[0].yyyy
+SGE TEMP[9].x, IN[5].zzzz, IMM[2].yyyy
+IF TEMP[9].xxxx
+    ADD TEMP[6].x, TEMP[5].xxxx, IN[4].yyyy
+    MAD_SAT TEMP[7].x, TEMP[6].xxxx, CONST[0].xxxx, IMM[0].yyyy
+    RCP TEMP[6].y, IN[4].yyyy
+    MAD_SAT TEMP[6].x, -TEMP[6].xxxx, TEMP[6].yyyy, IMM[0].zzzz
+    MUL TEMP[6].x, TEMP[6].xxxx, TEMP[6].xxxx
+    MUL TEMP[7].x, TEMP[7].xxxx, TEMP[6].xxxx
+ENDIF
+SGE TEMP[9].x, IN[5].zzzz, IMM[1].yyyy
+SLT TEMP[9].y, IN[5].zzzz, IMM[1].zzzz
+MUL TEMP[9].x, TEMP[9].xxxx, TEMP[9].yyyy
+IF TEMP[9].xxxx
+    SUB TEMP[4].xy, TEMP[0].xyyy, TEMP[2].xyyy
+    DP2 TEMP[5].x, TEMP[4].xyyy, TEMP[4].xyyy
+    ADD TEMP[3].x, IN[4].xxxx, IN[4].yyyy
+    MUL TEMP[3].x, TEMP[3].xxxx, TEMP[3].xxxx
+    MUL TEMP[4].x, IN[4].xxxx, IN[4].xxxx
+    SUB TEMP[4].x, TEMP[3].xxxx, TEMP[4].xxxx
+    RCP TEMP[4].x, TEMP[4].xxxx
+    SUB TEMP[5].x, TEMP[3].xxxx, TEMP[5].xxxx
+    MUL_SAT TEMP[7].x, TEMP[5].xxxx, TEMP[4].xxxx
+    MUL TEMP[7].x, TEMP[7].xxxx, TEMP[7].xxxx
+ENDIF
+SGE TEMP[9].x, IN[5].zzzz, IMM[1].zzzz
+SLT TEMP[9].y, IN[5].zzzz, IMM[2].xxxx
+MUL TEMP[9].x, TEMP[9].xxxx, TEMP[9].yyyy
+IF TEMP[9].xxxx
+    MAD TEMP[10].xy, IN[0].xyyy, IN[7].zwww, IN[7].xyyy
+    TEX TEMP[11], TEMP[10], SAMP[0], 2D
+    SGE TEMP[9].x, IN[5].zzzz, IMM[1].wwww
+    IF TEMP[9].xxxx
+        MUL TEMP[8].w, TEMP[8].wwww, TEMP[11].xxxx
+    ELSE
+        IF IN[5].yyyy
+            MAX TEMP[12].x, TEMP[11].wwww, IMM[0].wwww
+            RCP TEMP[12].x, TEMP[12].xxxx
+            MUL TEMP[11].xyz, TEMP[11], TEMP[12].xxxx
+        ENDIF
+        LRP TEMP[8].xyz, IN[4].yyyy, IN[2], TEMP[11]
+        MUL TEMP[8].w, TEMP[8].wwww, TEMP[11].wwww
+    ENDIF
+ENDIF
+MOV OUT[0].xyz, TEMP[8]
+MUL OUT[0].w, TEMP[8].wwww, TEMP[7].xxxx
+END

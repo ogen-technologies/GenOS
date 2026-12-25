@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "diagnostic_sha256": "8309a654cf76240f1cecbac988640647f48546fd3610a40a49e0c6b70d03a05b",
+  "diagnostic_image_readback_verified": true,
+  "fresh_native_session": true,
+  "restoration_verified": true,
+  "kind": "native-calibrated-touch-reuse-and-msdc-snapshot",
+  "ogen_installed": false,
+  "observation": {
+    "shared_core_main_loop": true,
+    "preview_duration_completed": true,
+    "fault_stage": null,
+    "touch_calibration": {
+      "kind": "five-point-affine",
+      "width": 800,
+      "height": 1280,
+      "complete": true,
+      "source": "build-profile",
+      "completed_targets": 5,
+      "retries": 0,
+      "anchors": [
+        {
+          "index": 0,
+          "raw": [
+            231,
+            754
+          ],
+          "target": [
+            100,
+            160
+          ]
+        },
+        {
+          "index": 1,
+          "raw": [
+            212,
+            110
+          ],
+          "target": [
+            699,
+            160
+          ]
+        },
+        {
+          "index": 2,
+          "raw": [
+            1464,
+            764
+          ],
+          "target": [
+            100,
+            1119
+          ]
+        },
+        {
+          "index": 3,
+          "raw": [
+            1454,
+            112
+          ],
+          "target": [
+            699,
+            1119
+          ]
+        },
+        {
+          "index": 4,
+          "raw": [
+            837,
+            441
+          ],
+          "target": [
+            400,
+            640
+          ]
+        }
+      ],
+      "validation_residual_sq": 113,
+      "hal_delivered": {
+        "down": 38,
+        "up": 36,
+        "move": 50,
+        "cancel": 2
+      },
+      "rejected_raw_records": 9
+    },
+    "storage_controller_survey": {
+      "source": "fresh-native-session",
+      "registers_readable": true,
+      "snapshot_collected": true,
+      "clock_gate_status": 0,
+      "host_clock_gated": false,
+      "card_clock_gated": false,
+      "skipped_unclocked_host": false,
+      "all_zero": false,
+      "registers": {
+        "cfg": 35651993,
+        "iocon": 16,
+        "pins": 2180972546,
+        "interrupt_status": 0,
+        "interrupt_enable": 0,
+        "fifo_status": 0,
+        "sdc_cfg": 151126016,
+        "sdc_status": 0,
+        "dma_cfg": 24840,
+        "revision_110": 0,
+        "revision_114": 538314262
+      },
+      "clock_stable": true,
+      "sdmmc_mode": true,
+      "idle": true,
+      "register_writes": false,
+      "card_commands": false,
+      "block_reads": false,
+      "native_block_available": false
+    },
+    "input_available": true,
+    "device_lab_findings": [
+      {
+        "code": "storage-block-driver-required",
+        "peripheral": "emmc",
+        "automatic_action": false,
+        "next": "Use the native state to implement bounded read-only card transactions before claiming an OS volume"
+      }
+    ]
+  },
+  "user_observation": "OGEN appeared directly without calibration targets, buttons and gestures responsive; normal OS returned and full original recovery/boot readback completed."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "device": "mt6763-tablet",
+  "kind": "native-arm64-handoff-observed",
+  "verified_at_utc": "2026-11-06T23:10:09.118250+00:00",
+  "native_execution_confirmed": true,
+  "ogen_installed": false,
+  "diagnostic": {
+    "sha256": "33dad585843f61de693ce5ffc3f956d625dbb44269a3f5e863b0639daea750da",
+    "native_payload_sha256": "d451e89b4fe3c817e6f217df4dac0858da8212d32dc12d4ee6227b30e9f22a57",
+    "boot_path": "recovery",
+    "kernel_bytes": 524289,
+    "kernel_minimum_bytes": 524288
+  },
+  "user_observation": {
+    "unique_rust_ring_and_cross_seen": true,
+    "ring_stable_after_initial_markers": true,
+    "normal_system_returned": true,
+    "initial_color_bars_and_rectangles": "Intentional diagnostic stage markers, not evidence of display corruption."
+  },
+  "machine_observation": {
+    "diagnostic_partition_readback_verified": true,
+    "trace_records": [
+      "OGEN_BOOT_V1 id=00050001 stage=00000031 a=0000000000000000 b=0000000000000008"
+    ],
+    "firmware_entry_el": 2,
+    "rendered_frame_observed": true,
+    "timer_second_last_recorded": 0,
+    "retained_sram_marker_observed": false,
+    "sram_only_journal_native_flag": false,
+    "timed_45_second_completion_proven": false
+  },
+  "restoration": {
+    "restore_pending": false,
+    "boot_sha256": "f9940de6849bd97317a08d307aede51afdade2cee6f1bd16e0eb7e87038efbd8",
+    "recovery_sha256": "4d0c37a92774ed964ba5e1f6699879cc7820fde33b067dc5e18cfc28aba2150c",
+    "full_partition_readback_verified": true
+  },
+  "limitations": [
+    "EL2 entry, FDT acceptance and first-frame rendering are established; raw SCTLR and timer frequency were not retained.",
+    "This diagnostic does not initialize touch, storage, radio, production display or application isolation.",
+    "No complete OGEN OS installation or secure-device support is claimed."
+  ]
+}
